@@ -44,6 +44,9 @@
   <button class="icon-btn menu-btn" type="button" aria-label="Оглавление" aria-controls="sidebar" aria-expanded="false">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
   </button>
+  <a class="series-link" href="../index.html" title="Учебные пособия по
+машинному
+обучению">Все книги</a><span class="crumb-sep" aria-hidden="true">/</span>
   <a class="book-title" href="index.html">Машинное обучение: линейные и
 вероятностные модели</a>
   <div class="topbar-actions">
@@ -60,6 +63,7 @@
 <div class="search-panel" hidden><div id="search"></div></div>
 <div class="layout">
 <aside id="sidebar" class="sidebar">
+<a class="side-series" href="../index.html">← Все книги</a>
 <a class="side-home" href="index.html">Содержание</a>
 <ol>
 <li><a href="preface.html"><span>Предисловие</span></a>
@@ -517,7 +521,10 @@ class="header-section-number">5.6</span> Подбор гиперпараметр
 стандартизацию, должно входить в конвейер: иначе статистики будут
 посчитаны с участием контрольных блоков, и оценка окажется завышенной. В
 scikit-learn метрики устроены так, что большее значение лучше, поэтому
-MSE задаётся со знаком минус (<code>neg_mean_squared_error</code>).</p>
+MSE задаётся со знаком минус (<code>neg_mean_squared_error</code>). В
+листинге <code>X</code> — матрица объекты–признаки всей выборки,
+<code>y</code> — вектор ответов; функция <code>train_test_split</code>
+откладывает 20 % объектов в тестовую выборку.</p>
 <div data-custom-style="Listing Caption">
 <p><em>Листинг 5.1. Выбор степени многочлена кросс-валидацией и итоговая
 оценка на тестовой выборке</em></p>
@@ -612,7 +619,7 @@ class="math inline">R^2 = 1 - 5/8 = 0{,}375</span>.</p>
 </main>
 </div>
 <footer class="footer">
-  <p>© Поляк Марк Дмитриевич, 2026. Версия от 25.11.2026 · f845b64</p>
+  <p>© Поляк Марк Дмитриевич, 2026. Версия от 30.11.2026 · 618f6a9</p>
   <p>Текст распространяется по лицензии <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.ru" rel="license">CC
 BY-NC-ND
 4.0</a>: его можно читать и распространять с указанием автора, но не продавать и не изменять. Код к главам — лицензия MIT.</p>

@@ -44,6 +44,9 @@
   <button class="icon-btn menu-btn" type="button" aria-label="Оглавление" aria-controls="sidebar" aria-expanded="false">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
   </button>
+  <a class="series-link" href="../index.html" title="Учебные пособия по
+машинному
+обучению">Все книги</a><span class="crumb-sep" aria-hidden="true">/</span>
   <a class="book-title" href="index.html">Машинное обучение: линейные и
 вероятностные модели</a>
   <div class="topbar-actions">
@@ -60,6 +63,7 @@
 <div class="search-panel" hidden><div id="search"></div></div>
 <div class="layout">
 <aside id="sidebar" class="sidebar">
+<a class="side-series" href="../index.html">← Все книги</a>
 <a class="side-home" href="index.html">Содержание</a>
 <ol>
 <li class="current"><a href="preface.html"><span>Предисловие</span></a>
@@ -126,16 +130,11 @@ Python. Необходимые сведения из математики соб
 формулу». Почти каждая идея проверяется на примере из нескольких
 объектов, который можно посчитать вручную; полезно действительно
 пересчитать его, прежде чем читать дальше. Короткие листинги показывают,
-как то же самое делается в библиотеке scikit-learn. Листинги — фрагменты
-программ, а не готовые программы. Переменные <code>X</code> и
-<code>y</code> в них обозначают всю выборку, <code>X_train</code> и
-<code>y_train</code> — её обучающую часть, <code>X_test</code> и
-<code>y_test</code> — тестовую (разбиение выполняет функция
-<code>train_test_split</code>, листинг 5.1). Полный работающий код и
-данные к каждой главе — в <a
-href="https://github.com/markpolyak/ml-textbook-code">ноутбуках к
-главам</a>. Глава заканчивается вопросами для самоконтроля и задачами с
-ответами.</p>
+как изученные методы применяются в библиотеке scikit-learn. Законченный
+код вместе с загрузкой данных содержится в <a
+href="https://github.com/markpolyak/ml-textbook-code">ноутбуках
+Jupyter</a>, по одному на главу. Глава заканчивается вопросами для
+самоконтроля и задачами с ответами.</p>
 <p>Главы 1 и 2 вводят основные понятия: объекты, признаки, модель,
 функцию потерь, эмпирический риск, подготовку данных. Главы 3–6 на
 примере задачи регрессии строят инструменты, общие для всех моделей:
@@ -160,7 +159,7 @@ href="https://github.com/markpolyak/ml-textbook-code">ноутбуках к
 </main>
 </div>
 <footer class="footer">
-  <p>© Поляк Марк Дмитриевич, 2026. Версия от 25.11.2026 · f845b64</p>
+  <p>© Поляк Марк Дмитриевич, 2026. Версия от 30.11.2026 · 618f6a9</p>
   <p>Текст распространяется по лицензии <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.ru" rel="license">CC
 BY-NC-ND
 4.0</a>: его можно читать и распространять с указанием автора, но не продавать и не изменять. Код к главам — лицензия MIT.</p>

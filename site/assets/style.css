@@ -78,6 +78,12 @@ a:hover { text-decoration-thickness: 2px; }
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
 .topbar-actions { display: flex; align-items: center; gap: 0.25rem; }
+/* «Все книги / Название книги» — ссылка на стартовую страницу серии */
+.series-link {
+  flex: 0 0 auto; color: var(--muted); text-decoration: none; font-size: 0.95rem; white-space: nowrap;
+}
+.series-link:hover { color: var(--text); text-decoration: underline; }
+.crumb-sep { flex: 0 0 auto; margin: 0 -0.25rem; color: var(--muted); }
 .icon-btn {
   display: inline-grid; place-items: center;
   width: 2.25rem; height: 2.25rem; padding: 0;
@@ -145,6 +151,7 @@ a:hover { text-decoration-thickness: 2px; }
 .sidebar ol ol a { padding: 0.18rem 0.5rem; font-size: 0.88rem; color: var(--muted); }
 .sidebar ol ol a:hover { color: var(--text); }
 .sidebar ol ol a.active { color: var(--accent); }
+.sidebar .side-series { display: none; margin-bottom: 0.5rem; color: var(--muted); }
 .sidebar .side-home { display: block; margin-bottom: 0.75rem; font-weight: 700; }
 .sidebar .side-extra { margin-top: 1rem; padding-top: 0.75rem; border-top: 1px solid var(--line); }
 .sidebar .side-extra a { color: var(--muted); }
@@ -380,6 +387,9 @@ pre.cite-bib { overflow-x: auto; }
     transform: translateX(-105%); transition: transform 0.2s ease;
   }
   body.nav-open .sidebar { transform: none; }
+  /* на узком экране «Все книги» — в выдвижном оглавлении, а не в верхней строке */
+  .series-link, .crumb-sep { display: none; }
+  .sidebar .side-series { display: block; }
   .content { padding: 1.25rem 1rem 2.5rem; }
   body { font-size: 1.0625rem; }
   h1 { font-size: 1.7rem; }
