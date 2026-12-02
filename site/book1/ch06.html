@@ -532,11 +532,11 @@ alt="Рис. 6.3. Веса признаков в зависимости от к�
 class="math inline">\lambda</span> оставляет переобучение, слишком
 большое приводит к недообучению; ошибка на валидации как функция <span
 class="math inline">\lambda</span> обычно имеет минимум посередине. В
-scikit-learn для этого есть классы <code>RidgeCV</code> и
-<code>LassoCV</code> (листинг 6.1). Следует учесть, что масштаб
-коэффициента в разных классах разный: в <code>Ridge</code> параметр
-<code>alpha</code> совпадает с <span class="math inline">\lambda</span>,
-а в <code>Lasso</code> сумма квадратов остатков делится на <span
+scikit-learn перебор выполняет тот же класс <code>GridSearchCV</code>,
+что и в гл. 5 (листинг 6.1). Следует учесть, что масштаб коэффициента в
+разных классах разный: в <code>Ridge</code> параметр <code>alpha</code>
+совпадает с <span class="math inline">\lambda</span>, а в
+<code>Lasso</code> сумма квадратов остатков делится на <span
 class="math inline">2\ell</span>, так что <span
 class="math inline">\lambda = 2\ell \cdot</span> <code>alpha</code>.</p>
 <div data-custom-style="Listing Caption">
@@ -545,18 +545,21 @@ class="math inline">\lambda = 2\ell \cdot</span> <code>alpha</code>.</p>
 </div>
 <div class="sourceCode" id="cb1"><pre
 class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.linear_model <span class="im">import</span> LassoCV, RidgeCV</span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.pipeline <span class="im">import</span> make_pipeline</span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.preprocessing <span class="im">import</span> StandardScaler</span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>ridge <span class="op">=</span> make_pipeline(StandardScaler(),</span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>                      RidgeCV(alphas<span class="op">=</span>np.logspace(<span class="op">-</span><span class="dv">3</span>, <span class="dv">3</span>, <span class="dv">13</span>)))</span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>lasso <span class="op">=</span> make_pipeline(StandardScaler(), LassoCV(cv<span class="op">=</span><span class="dv">5</span>))</span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>ridge.fit(X_train, y_train)</span>
-<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>lasso.fit(X_train, y_train)</span>
-<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(ridge[<span class="op">-</span><span class="dv">1</span>].alpha_)        <span class="co"># выбранный коэффициент</span></span>
-<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="co"># сколько признаков осталось в модели LASSO</span></span>
-<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(np.<span class="bu">sum</span>(lasso[<span class="op">-</span><span class="dv">1</span>].coef_ <span class="op">!=</span> <span class="dv">0</span>))</span></code></pre></div>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.linear_model <span class="im">import</span> Lasso, Ridge</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.model_selection <span class="im">import</span> GridSearchCV</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.pipeline <span class="im">import</span> make_pipeline</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.preprocessing <span class="im">import</span> StandardScaler</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>alphas <span class="op">=</span> np.logspace(<span class="op">-</span><span class="dv">3</span>, <span class="dv">3</span>, <span class="dv">13</span>)</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>ridge <span class="op">=</span> GridSearchCV(make_pipeline(StandardScaler(), Ridge()),</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>                     {<span class="st">&quot;ridge__alpha&quot;</span>: alphas}, cv<span class="op">=</span><span class="dv">5</span>)</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>lasso <span class="op">=</span> GridSearchCV(make_pipeline(StandardScaler(), Lasso()),</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>                     {<span class="st">&quot;lasso__alpha&quot;</span>: alphas}, cv<span class="op">=</span><span class="dv">5</span>)</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>ridge.fit(X_train, y_train)</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>lasso.fit(X_train, y_train)</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(ridge.best_params_)      <span class="co"># выбранный коэффициент</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="co"># сколько признаков осталось в модели LASSO</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(np.<span class="bu">sum</span>(lasso.best_estimator_[<span class="op">-</span><span class="dv">1</span>].coef_ <span class="op">!=</span> <span class="dv">0</span>))</span></code></pre></div>
 <p><strong>Эластичная сеть.</strong> LASSO из нескольких сильно
 коррелированных признаков оставляет один, причём какой именно — зависит
 от случайностей выборки. Если нужно сохранить все признаки, используют
@@ -647,7 +650,7 @@ class="math inline">\mathbf{a} = (3;\, -0{,}5;\, 1{,}2)</span>. Найдите
 </main>
 </div>
 <footer class="footer">
-  <p>© Поляк Марк Дмитриевич, 2026. Версия от 30.11.2026 · 618f6a9</p>
+  <p>© Поляк Марк Дмитриевич, 2026. Версия от 02.12.2026 · 1b2cc81</p>
   <p>Текст распространяется по лицензии <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.ru" rel="license">CC
 BY-NC-ND
 4.0</a>: его можно читать и распространять с указанием автора, но не продавать и не изменять. Код к главам — лицензия MIT.</p>
