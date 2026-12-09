@@ -400,3 +400,37 @@ pre.cite-bib { overflow-x: auto; }
   .topbar, .sidebar, .pager, .search-panel, .report, .copy-btn { display: none; }
   .content { padding: 0; }
 }
+
+/* ── Интерактивные рисунки (tools/web/interactive/*.js) ────── */
+
+.widget {
+  margin: 0 auto 0.5rem; padding: 0.75rem;
+  border: 1px solid var(--line); border-radius: 0.5rem; background: var(--bg-soft);
+  font: 0.92rem/1.45 "PT Sans", system-ui, sans-serif; color: var(--text); text-align: left;
+}
+.widget-controls { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; align-items: center; }
+.widget-kind { display: flex; flex-wrap: wrap; gap: 0.25rem 0.9rem; border: 0; margin: 0; padding: 0; }
+.widget-kind label { cursor: pointer; white-space: nowrap; }
+.widget-slider { display: flex; align-items: center; gap: 0.5rem; white-space: nowrap; }
+.widget-slider output { display: inline-block; min-width: 2.6em; font-variant-numeric: tabular-nums; }
+.widget-slider input { width: 12rem; accent-color: var(--accent); }
+.widget-formula, .widget-readout { flex-basis: 100%; margin: 0; color: var(--muted); font-variant-numeric: tabular-nums; }
+.widget-panels { display: grid; grid-template-columns: minmax(0, 22rem) 1fr; align-items: center; gap: 0.75rem; margin-top: 0.5rem; }
+.widget-plane svg { display: block; width: 100%; height: auto; }
+.widget-3d { min-height: 18rem; }
+.widget-hint { margin: 0.5rem 0 0; color: var(--muted); font-size: 0.85rem; }
+.widget-hint p { margin: 0 0 0.5em; }
+.widget-hint p:last-child { margin-bottom: 0; }
+@media (max-width: 40rem) {
+  .widget-panels { grid-template-columns: 1fr; }
+  .widget-3d { min-height: 22rem; }
+  .widget-slider input { width: 100%; }
+  .widget-slider { flex-basis: 100%; }
+}
+.widget-show { display: flex; flex-wrap: wrap; gap: 0.25rem 0.9rem; border: 0; margin: 0.25rem 0 0; padding: 0; }
+.widget-show label { cursor: pointer; white-space: nowrap; }
+.widget-show .sw { display: inline-block; width: 0.8em; height: 0.8em; margin-right: 0.3em; border-radius: 0.15em; vertical-align: -0.05em; }
+.widget-show .sw-sum { background: #9a9a9a; }
+.widget-3d { min-height: 30rem; }
+.widget-3dwrap { grid-column: 1 / -1; }
+.widget [hidden] { display: none !important; }

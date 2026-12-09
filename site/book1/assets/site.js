@@ -153,4 +153,26 @@
     window.addEventListener("scroll", update, { passive: true });
     update();
   }
+
+  // интерактивные рисунки: <img data-widget="имя"> → модуль assets/interactive/имя.js.
+  // Модуль экспортирует mount(box, img); картинка остаётся запасным вариантом, если модуль не загрузился.
+  const base = document.currentScript ? document.currentScript.src : location.href;
+  document.querySelectorAll("img[data-widget]").forEach(function (img) {
+    const box = document.createElement("div");
+    box.className = "widget";
+    img.parentNode.insertBefore(box, img);
+    import(new URL("interactive/" + img.dataset.widget + ".js", base).href)
+      .then(function (m) {
+        // своя подпись для сайта: номер («Рис. 6.2.») остаётся, текст — из модуля
+        const cap = img.closest("figure") && img.closest("figure").querySelector("figcaption");
+        if (m.caption && cap) {
+          const num = cap.textContent.match(/^\s*Рис\.\s*[\dА-Я]+\.\d+\.\s*/);
+          cap.textContent = (num ? num[0] : "") + m.caption;
+          cap.removeAttribute("aria-hidden");
+        }
+        return m.default(box, img);
+      })
+      .then(function () { img.hidden = true; })
+      .catch(function (e) { console.error(e); box.remove(); });
+  });
 })();
