@@ -10,6 +10,7 @@
 export const caption = "Регуляризация как ограничение: линии уровня суммы квадратов остатков " +
   "и области штрафа (L2 — круг, L1 — ромб) касаются в точке минимума. На объёмном рисунке — " +
   "поверхность суммы квадратов остатков и поверхность штрафа (для L1 — пирамида)";
+export const summary = "Меняйте λ и вид штрафа (L2, L1, эластичная сеть) и поворачивайте объёмный рисунок.";
 
 const PLOTLY = "https://cdn.jsdelivr.net/npm/plotly.js-gl3d-dist-min@2.35.2/plotly-gl3d.min.js";
 const C = [2, 1];
@@ -196,7 +197,7 @@ export default async function mount(box) {
     out.textContent = fmt(lam);
     ratioOut.textContent = fmt(ratio);
     ratioBox.hidden = kind !== "en";
-    formula.innerHTML = kind === "l2" ? "штраф λ‖θ‖₂² — квадрат длины вектора весов"
+    formula.innerHTML = kind === "l2" ? "штраф λ‖θ‖₂², где ‖θ‖₂² — квадрат длины вектора весов"
       : kind === "l1" ? "штраф λ‖θ‖₁ = λ(|θ₁| + |θ₂|)"
       : `штраф λ₁‖θ‖₁ + λ₂‖θ‖₂², где λ₁ = rλ = ${fmt(ratio * lam)}, λ₂ = (1 − r)λ = ${fmt((1 - ratio) * lam)}; ` +
         "при r = 1 — LASSO, при r = 0 — гребневая регрессия";

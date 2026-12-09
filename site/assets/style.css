@@ -408,29 +408,95 @@ pre.cite-bib { overflow-x: auto; }
   border: 1px solid var(--line); border-radius: 0.5rem; background: var(--bg-soft);
   font: 0.92rem/1.45 "PT Sans", system-ui, sans-serif; color: var(--text); text-align: left;
 }
+.widget [hidden] { display: none !important; }
 .widget-controls { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; align-items: center; }
+.widget-row { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; align-items: center; }
 .widget-kind { display: flex; flex-wrap: wrap; gap: 0.25rem 0.9rem; border: 0; margin: 0; padding: 0; }
 .widget-kind label { cursor: pointer; white-space: nowrap; }
 .widget-slider { display: flex; align-items: center; gap: 0.5rem; white-space: nowrap; }
 .widget-slider output { display: inline-block; min-width: 2.6em; font-variant-numeric: tabular-nums; }
-.widget-slider input { width: 12rem; accent-color: var(--accent); }
+.widget-slider input { width: 11rem; accent-color: var(--accent); }
+.widget-btn {
+  font: inherit; padding: 0.15rem 0.7rem; cursor: pointer;
+  border: 1px solid var(--line); border-radius: 0.35rem; background: var(--bg); color: var(--text);
+}
+.widget-btn:hover { border-color: var(--accent); }
 .widget-formula, .widget-readout { flex-basis: 100%; margin: 0; color: var(--muted); font-variant-numeric: tabular-nums; }
-.widget-panels { display: grid; grid-template-columns: minmax(0, 22rem) 1fr; align-items: center; gap: 0.75rem; margin-top: 0.5rem; }
-.widget-plane svg { display: block; width: 100%; height: auto; }
-.widget-3d { min-height: 18rem; }
+.widget-panels { display: grid; gap: 0.75rem; margin-top: 0.5rem; align-items: start; }
+.widget-2col { grid-template-columns: 1fr 1fr; }
+.widget-3col { grid-template-columns: 1fr 1fr 1fr; align-items: center; }
 .widget-hint { margin: 0.5rem 0 0; color: var(--muted); font-size: 0.85rem; }
 .widget-hint p { margin: 0 0 0.5em; }
 .widget-hint p:last-child { margin-bottom: 0; }
+.widget-legend { margin: 0.25rem 0 0; color: var(--muted); font-size: 0.85rem; }
+.widget .sw { display: inline-block; width: 0.8em; height: 0.8em; margin-right: 0.3em; border-radius: 0.15em; vertical-align: -0.05em; }
+.widget .sw0 { background: var(--accent); }
+.widget .sw1 { background: #d55e00; }
+.widget .sw-muted { background: var(--muted); }
+.widget .sw-text { background: var(--text); }
+.widget .sw-sum { background: #9a9a9a; }
+.widget-table { border-collapse: collapse; font-size: 0.85rem; font-variant-numeric: tabular-nums; margin: 0.5rem auto 0; }
+.widget-table th, .widget-table td { padding: 0.15rem 0.5rem; border: 1px solid var(--line); text-align: center; }
+.widget-table caption { color: var(--muted); padding-bottom: 0.2rem; }
+.widget-table .ok { background: var(--accent-soft); }
+.widget-cm p { margin: 0.5rem 0 0; font-size: 0.85rem; font-variant-numeric: tabular-nums; }
+
+/* графики (lib.js) — цвета через переменные темы */
+.wg-chart { display: block; width: 100%; height: auto; font: 11px "PT Sans", system-ui, sans-serif; }
+.wg-square-chart { max-width: 27rem; margin: 0.5rem auto 0; }
+.wg-click { cursor: crosshair; touch-action: none; }
+.wg-grid line { stroke: var(--line); stroke-width: 0.6; }
+.wg-frame { fill: none; stroke: var(--muted); stroke-width: 0.8; }
+.wg-text text, .wg-small, .wg-tiny, .wg-star { fill: var(--text); }
+.wg-small { font-size: 10px; }
+.wg-tiny { font-size: 8px; font-weight: 700; }
+.wg-star { font-size: 14px; }
+.wg-curve, .wg-trail, .wg-level, .wg-cursor { fill: none; }
+.wg-curve { stroke-width: 1.6; }
+.wg-trail { stroke-width: 1.3; }
+.wg-level { stroke: var(--accent); stroke-width: 0.8; opacity: 0.5; }
+.wg-cursor { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 4 3; }
+.wg-dot { fill: var(--bg); stroke-width: 1.5; }
+.wg-cross { stroke-width: 1.4; fill: none; }
+.wg-seg { stroke-width: 3; opacity: 0.6; }
+.wg-area { fill: var(--accent-soft); }
+.wg-zone { fill: var(--accent-soft); opacity: 0.7; }
+.wg-square { fill: #d55e00; fill-opacity: 0.16; stroke: #d55e00; stroke-width: 1; }
+.wg-handle { fill: var(--bg); stroke: var(--text); stroke-width: 1.8; cursor: grab; }
+.wg-handle-f, .wg-handle-o { cursor: grab; }
+.wg-s0 { stroke: var(--accent); }
+.wg-s1 { stroke: #d55e00; }
+.wg-sm { stroke: var(--muted); }
+.wg-st { stroke: var(--text); }
+.wg-fill0 { fill: var(--accent); }
+.wg-fill1 { fill: #d55e00; }
+.wg-inv { fill: var(--bg); }
+.wg-thick { stroke-width: 2.4; }
+.wg-dash { stroke-dasharray: 6 4; }
+.wg-faint { stroke-width: 1; opacity: 0.35; }
+
+/* страница «Интерактивные рисунки» (tools/site_widgets.py) */
+.widget-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 0.9rem; margin: 0.75rem 0 1.5rem; }
+.widget-card {
+  display: flex; flex-direction: column; gap: 0.5rem; padding: 0.6rem;
+  border: 1px solid var(--line); border-radius: 0.5rem; background: var(--bg-soft);
+  color: var(--text); text-decoration: none; font: 0.9rem/1.4 "PT Sans", system-ui, sans-serif;
+}
+.widget-card:hover { border-color: var(--accent); }
+.widget-card img { width: 100%; height: 9rem; object-fit: contain; background: #fff; border-radius: 0.3rem; }
+.widget-card-what { display: block; margin-top: 0.35rem; color: var(--muted); }
+
+/* рисунок регуляризации (reg_geometry.js) */
+.widget-reg .widget-panels { grid-template-columns: minmax(0, 22rem) 1fr; align-items: center; }
+.widget-plane svg { display: block; width: 100%; height: auto; }
+.widget-3d { min-height: 30rem; }
+.widget-3dwrap { grid-column: 1 / -1; }
+.widget-show { display: flex; flex-wrap: wrap; gap: 0.25rem 0.9rem; border: 0; margin: 0.25rem 0 0; padding: 0; }
+.widget-show label { cursor: pointer; white-space: nowrap; }
+
 @media (max-width: 40rem) {
-  .widget-panels { grid-template-columns: 1fr; }
+  .widget-panels, .widget-reg .widget-panels, .widget-2col, .widget-3col { grid-template-columns: 1fr; }
   .widget-3d { min-height: 22rem; }
   .widget-slider input { width: 100%; }
   .widget-slider { flex-basis: 100%; }
 }
-.widget-show { display: flex; flex-wrap: wrap; gap: 0.25rem 0.9rem; border: 0; margin: 0.25rem 0 0; padding: 0; }
-.widget-show label { cursor: pointer; white-space: nowrap; }
-.widget-show .sw { display: inline-block; width: 0.8em; height: 0.8em; margin-right: 0.3em; border-radius: 0.15em; vertical-align: -0.05em; }
-.widget-show .sw-sum { background: #9a9a9a; }
-.widget-3d { min-height: 30rem; }
-.widget-3dwrap { grid-column: 1 / -1; }
-.widget [hidden] { display: none !important; }
