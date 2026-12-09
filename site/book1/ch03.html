@@ -252,13 +252,13 @@ href="ch03.html#eq:theta0">(3.1)</a> означает, что прямая МН�
 через точку средних <span class="math inline">(\bar x, \bar y)</span>, а
 сумма остатков равна нулю: модель в среднем не завышает и не занижает
 ответы. Числитель <a href="ch03.html#eq:theta1">(3.2)</a> — тот же, что
-у коэффициента корреляции из гл. 2: он положителен, если <span
-class="math inline">x</span> и <span class="math inline">y</span> чаще
-одновременно выше или одновременно ниже своих средних. Знаменатель —
-разброс признака. Если признак почти не меняется, знаменатель мал и
-наклон определяется ненадёжно; если все <span
-class="math inline">x_i</span> одинаковы, наклон не определён вовсе.
-Можно проверить, что <span class="math inline">\theta_1 = r s_y /
+у коэффициента корреляции из гл. 2: он положителен, если в сумме
+перевешивают объекты, у которых <span class="math inline">x</span> и
+<span class="math inline">y</span> одновременно выше или одновременно
+ниже своих средних. Знаменатель — разброс признака. Если признак почти
+не меняется, знаменатель мал и наклон определяется ненадёжно; если все
+<span class="math inline">x_i</span> одинаковы, наклон не определён
+вовсе. Можно проверить, что <span class="math inline">\theta_1 = r s_y /
 s_x</span>, где <span class="math inline">r</span> — коэффициент
 корреляции, а <span class="math inline">s_x</span> и <span
 class="math inline">s_y</span> — стандартные отклонения признака и
@@ -716,14 +716,16 @@ class="math inline">\boldsymbol{\theta}^* = \mathbf{F}^{+}
 \mathbf{y}</span> и тогда, когда признаки строго линейно зависимы и
 <span class="math inline">\mathbf{F}^{\mathrm{T}} \mathbf{F}</span>
 необратима: в <span class="math inline">\mathbf{D}^{-1}</span> величину
-<span class="math inline">1/s_j</span> для нулевых (и очень малых) <span
-class="math inline">s_j</span> заменяют нулём. Из бесконечного множества
-решений получается решение с наименьшей длиной <span
+<span class="math inline">1/s_j</span> для нулевых <span
+class="math inline">s_j</span> заменяют нулём (при вычислениях нулём
+считают и <span class="math inline">s_j</span>, меньшие порога
+точности). Из бесконечного множества решений получается решение с
+наименьшей длиной <span
 class="math inline">\|\boldsymbol{\theta}\|_2</span>. Так работают
 <code>np.linalg.pinv</code> и <code>np.linalg.lstsq</code>. В NumPy
-буквы другие: <code>np.linalg.svd(F)</code> возвращает матрицу <span
-class="math inline">\mathbf{V}</span> под именем <code>U</code>, вектор
-сингулярных чисел и матрицу <span
+буквы другие: <code>np.linalg.svd(F, full_matrices=False)</code>
+возвращает матрицу <span class="math inline">\mathbf{V}</span> под
+именем <code>U</code>, вектор сингулярных чисел и матрицу <span
 class="math inline">\mathbf{U}^{\mathrm{T}}</span>.</p>
 <p>Что делать с мультиколлинеарностью:</p>
 <ul>
@@ -862,7 +864,7 @@ class="math inline">\theta_2 = 100\,\theta_1</span>.</p>
 </details></li>
 <li><p>Через сколько точек с различными <span
 class="math inline">x</span> всегда можно точно провести многочлен
-степени <span class="math inline">d</span>? Чему тогда равен
+степени не выше <span class="math inline">d</span>? Чему тогда равен
 эмпирический риск на обучающей выборке?</p>
 <details class="answer"><summary>Ответ</summary>
 <p>через <span class="math inline">d + 1</span> точку; <span
@@ -881,7 +883,8 @@ class="math inline">Q = 0</span>.</p>
 </main>
 </div>
 <footer class="footer">
-  <p>© Поляк Марк Дмитриевич, 2026. Версия от 03.12.2026 · 4315f4a</p>
+  <p>© Поляк Марк Дмитриевич, 2026. Версия от 09.12.2026 · f2e3e43, с
+правками</p>
   <p>Текст распространяется по лицензии <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.ru" rel="license">CC
 BY-NC-ND
 4.0</a>: его можно читать и распространять с указанием автора, но не продавать и не изменять. Код к главам — лицензия MIT.</p>
