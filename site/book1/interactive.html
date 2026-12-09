@@ -99,31 +99,9 @@ id="линейная-регрессия-и-метод-наименьших-кв�
 <div class="widget-list">
 <a class="widget-card" href="ch03.html#fig:ols-example"><img src="fig/ols_example.svg" alt="" loading="lazy"><span class="widget-card-text"><b>Рис. 3.1.</b> Метод наименьших квадратов: остатки изображены квадратами; прямая МНК — та, у которой суммарная площадь квадратов наименьшая<span class="widget-card-what">Перетаскивайте, добавляйте и удаляйте точки: прямая МНК и квадраты остатков пересчитываются.</span></span></a>
 </div>
-<h2 class="unnumbered" id="градиентный-спуск">4 Градиентный спуск</h2>
-<div class="widget-list">
-<a class="widget-card" href="ch04.html#fig:gd-steps"><img src="fig/gd_steps.svg" alt="" loading="lazy"><span class="widget-card-text"><b>Рис. 4.1.</b> Градиентный спуск по одному параметру: точки 0, 1, 2, … — значения θ₁ после каждого шага при выбранной скорости обучения η<span class="widget-card-what">Меняйте скорость обучения η, число шагов и начальную точку и смотрите, когда спуск сходится, а когда расходится.</span></span></a>
-<a class="widget-card" href="ch04.html#fig:gd-scaling"><img src="fig/gd_scaling.svg" alt="" loading="lazy"><span class="widget-card-text"><b>Рис. 4.2.</b> Градиентный спуск на линиях уровня Q(θ₀, θ₁) для исходного и стандартизованного признака; справа — насколько Q больше минимума после каждого шага<span class="widget-card-what">Сравните спуск для исходного и стандартизованного признака при разных η; щелчок задаёт начальную точку.</span></span></a>
-</div>
-<h2 class="unnumbered" id="переобучение-и-валидация">5 Переобучение и
-валидация</h2>
-<div class="widget-list">
-<a class="widget-card" href="ch05.html#fig:runge"><img src="fig/runge.svg" alt="" loading="lazy"><span class="widget-card-text"><b>Рис. 5.1.</b> Пример Рунге: многочлен выбранной степени, построенный МНК по 15 точкам, и среднеквадратичная ошибка на обучающей и контрольной выборках в зависимости от степени<span class="widget-card-what">Меняйте степень многочлена от 0 до 14 и сравнивайте ошибки на обучающей и контрольной выборках.</span></span></a>
-<a class="widget-card" href="ch05.html#fig:bias-variance"><img src="fig/bias_variance.svg" alt="" loading="lazy"><span class="widget-card-text"><b>Рис. 5.2.</b> Смещение и разброс: многочлены выбранной степени, обученные на разных выборках, полученных из одной зависимости с шумом; штриховая линия — средняя модель<span class="widget-card-what">Добавляйте выборки и меняйте степень многочлена; рядом пересчитываются квадрат смещения и разброс.</span></span></a>
-</div>
 <h2 class="unnumbered" id="регуляризация">6 Регуляризация</h2>
 <div class="widget-list">
 <a class="widget-card" href="ch06.html#fig:reg-geometry"><img src="fig/reg_geometry.svg" alt="" loading="lazy"><span class="widget-card-text"><b>Рис. 6.2.</b> Регуляризация как ограничение: линии уровня суммы квадратов остатков и области штрафа (L2 — круг, L1 — ромб) касаются в точке минимума. На объёмном рисунке — поверхность суммы квадратов остатков и поверхность штрафа (для L1 — пирамида)<span class="widget-card-what">Меняйте λ и вид штрафа (L2, L1, эластичная сеть) и поворачивайте объёмный рисунок.</span></span></a>
-</div>
-<h2 class="unnumbered" id="логистическая-регрессия">7 Логистическая
-регрессия</h2>
-<div class="widget-list">
-<a class="widget-card" href="ch07.html#fig:boundaries"><img src="fig/boundaries.svg" alt="" loading="lazy"><span class="widget-card-text"><b>Рис. 7.2.</b> Логистическая регрессия на плоскости: разделяющая поверхность и вероятность класса +1 (цвет фона); признаки x₁, x₂ дают прямую, признаки x₁², x₂² — окружность или эллипс<span class="widget-card-what">Добавляйте и перетаскивайте объекты двух классов, переключайте признаки и меняйте коэффициент C.</span></span></a>
-<a class="widget-card" href="ch07.html#fig:sigmoid"><img src="fig/sigmoid.svg" alt="" loading="lazy"><span class="widget-card-text"><b>Рис. 7.4.</b> Сигмоида на трёх объектах (x = 1, 2, 3, метки −1, +1, +1): вероятность класса +1, равная σ(θ₀ + θ₁x), отступы объектов и их логистические потери<span class="widget-card-what">Меняйте θ₀ и θ₁; пересчитываются вероятности, отступы и логистические потери трёх объектов.</span></span></a>
-</div>
-<h2 class="unnumbered" id="метрики-качества-классификации">8 Метрики
-качества классификации</h2>
-<div class="widget-list">
-<a class="widget-card" href="ch08.html#fig:roc-pr"><img src="fig/roc_pr.svg" alt="" loading="lazy"><span class="widget-card-text"><b>Рис. 8.1.</b> ROC-кривая и кривая точность–полнота для десяти модулей из табл. 8.2; точки на кривых и матрица ошибок соответствуют выбранному порогу<span class="widget-card-what">Двигайте порог: меняются точки на ROC-кривой и кривой точность–полнота, матрица ошибок и метрики.</span></span></a>
 </div>
 </article>
 <p class="report"><a class="report-link" href="https://github.com/markpolyak/ml-textbook-site/issues/new" data-issues="https://github.com/markpolyak/ml-textbook-site/issues" data-book="Машинное
@@ -134,7 +112,7 @@ id="линейная-регрессия-и-метод-наименьших-кв�
 </main>
 </div>
 <footer class="footer">
-  <p>© Поляк Марк Дмитриевич, 2026. Версия от 09.12.2026 · d638700</p>
+  <p>© Поляк Марк Дмитриевич, 2026. Версия от 09.12.2026 · 84f33f0</p>
   <p>Текст распространяется по лицензии <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.ru" rel="license">CC
 BY-NC-ND
 4.0</a>: его можно читать и распространять с указанием автора, но не продавать и не изменять. Код к главам — лицензия MIT.</p>
