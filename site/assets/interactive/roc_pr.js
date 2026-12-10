@@ -1,10 +1,10 @@
 // Интерактивный рис. 8.1 «ROC-кривая и кривая точность–полнота» (fig:roc-pr).
 // Данные — табл. 8.2 (как в book1/figures/roc_pr.py): оценки p̂ десяти модулей и истинные классы.
 // Класс +1 назначается при p̂ ≥ порога (как в гл. 8).
-import { chart, el, path, fmt, slider, html } from "./lib.js";
+import { chart, el, path, fmt, slider, html, panelTitle, flash } from "./lib.js";
 
-export const caption = "ROC-кривая и кривая точность–полнота для десяти модулей из табл. 8.2; " +
-  "точки на кривых и матрица ошибок соответствуют выбранному порогу";
+export const caption = "Кривые для десяти модулей из табл. 8.2: а — ROC-кривая; б — кривая точность–полнота. " +
+  "Точки на кривых и матрица ошибок соответствуют выбранному порогу";
 export const summary = "Двигайте порог: меняются точки на ROC-кривой и кривой точность–полнота, матрица ошибок и метрики.";
 
 const P = [0.95, 0.85, 0.70, 0.60, 0.45, 0.40, 0.30, 0.20, 0.15, 0.05];
@@ -36,9 +36,12 @@ export default function mount(box) {
 
   const panels = html("div", { class: "widget-panels widget-3col" }, box);
   const ticks = [0, 0.25, 0.5, 0.75, 1];
-  const a = chart(html("div", {}, panels), { w: 220, h: 220, x: [0, 1], y: [0, 1], xt: ticks, yt: ticks,
+  const pa = html("div", {}, panels), pb = html("div", {}, panels);
+  panelTitle(pa, "а) ROC-кривая");
+  panelTitle(pb, "б) точность–полнота");
+  const a = chart(pa, { w: 220, h: 220, x: [0, 1], y: [0, 1], xt: ticks, yt: ticks,
     xlabel: "FPR", ylabel: "TPR (полнота)", m: [40, 8, 8, 30], label: "ROC-кривая" });
-  const b = chart(html("div", {}, panels), { w: 220, h: 220, x: [0, 1], y: [0, 1.02], xt: ticks, yt: ticks,
+  const b = chart(pb, { w: 220, h: 220, x: [0, 1], y: [0, 1.02], xt: ticks, yt: ticks,
     xlabel: "полнота", ylabel: "точность", m: [40, 8, 8, 30], label: "Кривая точность–полнота" });
   const cm = html("div", { class: "widget-cm" }, panels);
 
@@ -85,4 +88,5 @@ export default function mount(box) {
       (c.tp + c.fp ? P.map((p, i) => (p >= t ? i + 1 : null)).filter((v) => v).join(", ") : "ни одного");
   }
   draw();
+  return { show: (k) => { const n = { "а": pa, "б": pb }[k]; if (n) flash(n); } };
 }

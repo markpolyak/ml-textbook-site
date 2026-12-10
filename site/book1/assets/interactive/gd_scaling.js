@@ -1,10 +1,11 @@
 // Интерактивный рис. 4.2 «Траектория градиентного спуска: исходный и стандартизованный признак»
 // (fig:gd-scaling). Как в book1/figures/gd_scaling.py: точки (1; 1), (2; 3), (3; 2), модель θ0 + θ1·x,
 // Q = среднее квадратов остатков, шаг θ := θ − η·(2/3)·Fᵀ(Fθ − y).
-import { chart, el, path, fmt, slider, radios, html, lstsq } from "./lib.js";
+import { chart, el, path, fmt, slider, radios, html, lstsq, panelButtons } from "./lib.js";
 
-export const caption = "Градиентный спуск на линиях уровня Q(θ₀, θ₁) для исходного и стандартизованного " +
-  "признака; справа — насколько Q больше минимума после каждого шага";
+export const caption = "Траектория градиентного спуска на линиях уровня Q(θ₀, θ₁): а — исходный признак; " +
+  "б — стандартизованный; справа — насколько Q больше минимума после каждого шага. В тексте " +
+  "разобраны 25 шагов со скоростью обучения η = 0,15";
 export const summary = "Сравните спуск для исходного и стандартизованного признака при разных η; щелчок задаёт начальную точку.";
 
 const XS = [1, 2, 3], YS = [1, 3, 2];
@@ -40,7 +41,8 @@ function ellipse(m, level) {
 export default function mount(box) {
   let kind = "raw", start = START.raw.slice();
   const ctl = html("div", { class: "widget-controls" }, box);
-  radios(ctl, [["raw", "признак x"], ["std", "стандартизованный признак"]], kind, (v) => {
+  const mark = panelButtons(ctl, [["а", "а) исходный признак"], ["б", "б) стандартизованный"]], show);
+  const kindRadios = radios(ctl, [["raw", "признак x"], ["std", "стандартизованный признак"]], kind, (v) => {
     kind = v; start = START[v].slice(); build(); draw();
   });
   const eta = slider(ctl, { label: "η", min: 0.01, max: 0.8, step: 0.01, value: 0.15 }, draw);
@@ -86,8 +88,20 @@ export default function mount(box) {
     });
   }
 
+  // панели PDF: 25 шагов с η = 0,15 из начальной точки START
+  function show(letter) {
+    const k = { "а": "raw", "б": "std" }[letter];
+    if (!k) return;
+    kind = k; start = START[k].slice();
+    kindRadios.querySelectorAll("input").forEach((r) => { r.checked = r.value === k; });
+    eta.set(0.15); steps.set(25);
+    build(); draw();
+  }
+
   function draw() {
     const e = eta.value, n = steps.value, f = m.f;
+    const atStart = start[0] === START[kind][0] && start[1] === START[kind][1];
+    mark(atStart && Math.abs(e - 0.15) < 1e-9 && n === 25 ? (kind === "raw" ? "а" : "б") : null);
     const th = [start.slice()];
     for (let k = 0; k < n; k++) {
       const [a, b] = th[k];
@@ -106,9 +120,11 @@ export default function mount(box) {
     const last = th[n], dist = Math.hypot(last[0] - m.opt[0], last[1] - m.opt[1]);
     const d0 = Math.hypot(start[0] - m.opt[0], start[1] - m.opt[1]);
     const emax = 1 / Math.max(m.H[0][0], m.H[1][1], (m.H[0][0] + m.H[1][1]) / 2 + Math.sqrt(((m.H[0][0] - m.H[1][1]) / 2) ** 2 + m.H[0][1] ** 2));
-    readout.innerHTML = `после ${n} шагов расстояние до минимума ${isFinite(dist) && dist < 1e6 ? fmt(dist, 3) : "очень велико"} ` +
-      `(в начале ${fmt(d0, 2)}); число обусловленности κ = ${fmt(m.kappa, 1)}; спуск сходится при η < ${fmt(emax, 3)}`;
+    const sup = (k) => String(k).replace("-", "⁻").replace(/\d/g, (d) => "⁰¹²³⁴⁵⁶⁷⁸⁹"[d]);
+    const sci = (v) => { const k = Math.floor(Math.log10(v)); return v >= 0.01 ? fmt(v, 3) : `${fmt(v / 10 ** k, 1)}·10${sup(k)}`; };
+    readout.innerHTML = `после ${n} шагов расстояние до минимума ${!isFinite(dist) || dist >= 1e6 ? "очень велико" : dist < 1e-12 ? "0" : sci(dist)} ` +
+      `(в начале ${fmt(d0, 2)}, осталось ${isFinite(dist) && dist < 1e6 ? (dist / d0 < 0.01 ? "меньше 1" : fmt(100 * dist / d0, 0)) : "…"} %); число обусловленности κ = ${fmt(m.kappa, 1)}; спуск сходится при η < ${fmt(emax, 3)}`;
   }
-  build();
-  draw();
+  show("а");
+  return { show };
 }

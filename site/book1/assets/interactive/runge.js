@@ -1,10 +1,10 @@
 // Интерактивный рис. 5.1 «Пример Рунге» (fig:runge). Как в book1/figures/runge.py:
 // f(x) = 1/(1 + 25x²) на [−2; 2], ℓ = 15 равноотстоящих точек, контроль — середины между ними,
 // многочлены строятся МНК в базисе Лежандра от x/2.
-import { chart, el, path, fmt, slider, html, lstsq, legendre } from "./lib.js";
+import { chart, el, path, fmt, slider, html, lstsq, legendre, panelButtons, panelTitle, flash } from "./lib.js";
 
-export const caption = "Пример Рунге: многочлен выбранной степени, построенный МНК по 15 точкам, " +
-  "и среднеквадратичная ошибка на обучающей и контрольной выборках в зависимости от степени";
+export const caption = "Пример Рунге: а — многочлен выбранной степени, построенный МНК по 15 точкам; " +
+  "б — среднеквадратичная ошибка на обучающей и контрольной выборках в зависимости от степени";
 export const summary = "Меняйте степень многочлена от 0 до 14 и сравнивайте ошибки на обучающей и контрольной выборках.";
 
 const f = (x) => 1 / (1 + 25 * x * x);
@@ -23,12 +23,17 @@ for (let d = 0; d < L; d++) {
 export default function mount(box) {
   const ctl = html("div", { class: "widget-controls" }, box);
   const deg = slider(ctl, { label: "степень d", min: 0, max: L - 1, step: 1, value: 8, fmt: (v) => String(v) }, draw);
+  const mark = panelButtons(ctl, [[2, "2"], [8, "8"], [14, "14"]], (d) => { deg.set(d); draw(); },
+    "степени из текста:");
   const readout = html("p", { class: "widget-readout" }, ctl);
   const panels = html("div", { class: "widget-panels widget-2col" }, box);
-  const a = chart(html("div", {}, panels), { w: 300, h: 240, x: [-2, 2], y: [-0.6, 1.6], xt: [-2, -1, 0, 1, 2], yt: [-0.5, 0, 0.5, 1, 1.5],
+  const pa = html("div", {}, panels), pb = html("div", {}, panels);
+  panelTitle(pa, "а) аппроксимация");
+  panelTitle(pb, "б) ошибка от степени");
+  const a = chart(pa, { w: 300, h: 240, x: [-2, 2], y: [-0.6, 1.6], xt: [-2, -1, 0, 1, 2], yt: [-0.5, 0, 0.5, 1, 1.5],
     xlabel: "x", label: "Функция, выборки и многочлен" });
   const lg = (v) => Math.log10(Math.max(v, 10 ** -3.4));   // ноль ошибки — у нижнего края
-  const b = chart(html("div", {}, panels), { w: 300, h: 240, x: [-0.5, 14.5], y: [-3.5, 2.5], xt: [0, 2, 4, 6, 8, 10, 12, 14], yt: [-3, -2, -1, 0, 1, 2],
+  const b = chart(pb, { w: 300, h: 240, x: [-0.5, 14.5], y: [-3.5, 2.5], xt: [0, 2, 4, 6, 8, 10, 12, 14], yt: [-3, -2, -1, 0, 1, 2],
     yf: (v) => String(+(10 ** v).toPrecision(1)).replace(".", ","), xlabel: "степень многочлена d", ylabel: "Q", m: [44, 10, 10, 30],
     label: "Ошибка на обучении и контроле" });
 
@@ -51,6 +56,7 @@ export default function mount(box) {
 
   function draw() {
     const d = deg.value, F = fits[d];
+    mark(String(d));
     poly.setAttribute("d", path(a, xs.map((x) => [x, F.p(x)])));
     cur.setAttribute("x1", b.X(d)); cur.setAttribute("x2", b.X(d));
     cur.setAttribute("y1", b.Y(-3.5)); cur.setAttribute("y2", b.Y(2.5));
@@ -59,4 +65,5 @@ export default function mount(box) {
     readout.textContent = `ошибка на обучении ${fmt(F.tr, 4)}, на контроле ${fmt(F.te, 4)}`;
   }
   draw();
+  return { show: (k) => { const n = { "а": pa, "б": pb }[k]; if (n) flash(n); } };
 }

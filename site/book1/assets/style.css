@@ -417,6 +417,8 @@ pre.cite-bib { overflow-x: auto; }
 .widget-static p { margin: 0.4rem 0 0; }
 /* подписи панелей «а) …», «б) …» над графиками */
 .widget-panel-title { margin: 0.5rem 0 0; text-align: center; font-weight: 700; }
+.widget-flash { animation: wg-flash 1.8s ease-out; border-radius: 6px; }
+@keyframes wg-flash { from { box-shadow: 0 0 0 3px var(--accent); } to { box-shadow: 0 0 0 3px transparent; } }
 .widget-panel-btns { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; }
 .widget-btn.on { border-color: var(--accent); background: var(--accent-soft); }
 .widget-controls { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; align-items: center; }

@@ -122,7 +122,7 @@ export default async function mount(box) {
   box.classList.add("widget-reg");
   box.innerHTML = `
     <div class="widget-controls">
-      <div class="widget-panel-btns widget-row">как на рисунке из PDF:
+      <div class="widget-panel-btns widget-row">примеры из текста:
         <button type="button" class="widget-btn" data-panel="а">а) L2, круг, t = 1</button>
         <button type="button" class="widget-btn" data-panel="б">б) L1, ромб, t = 1</button>
       </div>

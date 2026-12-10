@@ -167,3 +167,22 @@ export function randn() {
 }
 
 export function mean(a) { return a.reduce((s, x) => s + x, 0) / a.length; }
+
+// Кнопки «примеры из текста» (панели а, б, … рисунка): items — [[буква, подпись], …]; onShow(буква) переводит рисунок
+// в состояние панели. Возвращает mark(буква | null): подсветить кнопку текущей панели.
+export function panelButtons(parent, items, onShow, label = "примеры из текста:") {
+  const row = html("div", { class: "widget-panel-btns widget-row" }, parent, label);
+  const btns = {};
+  for (const [k, text] of items) btns[k] = button(row, text, () => onShow(k));
+  return (cur) => { for (const k in btns) btns[k].classList.toggle("on", k === cur); };
+}
+
+// Заголовок панели «а) …» над графиком; flash(div) — кратко подсветить панель (переход по ссылке «рис. N, а»)
+export function panelTitle(parent, text) {
+  return html("p", { class: "widget-panel-title" }, parent, text);
+}
+export function flash(node) {
+  node.classList.remove("widget-flash");
+  void node.offsetWidth;
+  node.classList.add("widget-flash");
+}
