@@ -457,6 +457,8 @@ pre.cite-bib { overflow-x: auto; }
 
 /* графики (lib.js) — цвета через переменные темы */
 .wg-chart { display: block; width: 100%; height: auto; font: 11px "PT Sans", system-ui, sans-serif; }
+.wg-fo-label { font: 11px "PT Sans", system-ui, sans-serif; color: var(--text); text-align: center; line-height: 17px; }
+.wg-fo-label .katex { font-size: 1.1em; }
 .wg-square-chart { max-width: 27rem; margin: 0.5rem auto 0; }
 .wg-click { cursor: crosshair; touch-action: none; }
 .wg-grid line { stroke: var(--line); stroke-width: 0.6; }
@@ -515,3 +517,8 @@ pre.cite-bib { overflow-x: auto; }
   .widget-slider input { width: 100%; }
   .widget-slider { flex-basis: 100%; }
 }
+
+/* метрики под матрицей ошибок: значения в столбик по правому краю (прочерк не читается как тире) */
+.widget-metrics { border-collapse: collapse; margin-top: 0.5rem; font-size: 0.85rem; }
+.widget-metrics td { padding: 0.05rem 0; }
+.widget-metrics td + td { padding-left: 1rem; text-align: right; font-variant-numeric: tabular-nums; }
