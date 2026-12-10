@@ -194,6 +194,24 @@
       .catch(function (e) { console.error(e); box.remove(); });
   });
 
+  // дополнительные интерактивные рисунки (только на сайте): <div data-widget-extra="имя"> внутри <figure>;
+  // подпись — из модуля, без номера; если модуль не загрузился, рисунок убирается целиком
+  document.querySelectorAll("[data-widget-extra]").forEach(function (slot) {
+    const fig = slot.closest("figure");
+    const box = document.createElement("div");
+    box.className = "widget";
+    slot.replaceWith(box);
+    import(new URL("interactive/" + slot.dataset.widgetExtra + ".js", base).href)
+      .then(function (m) {
+        return Promise.resolve(m.default(box)).then(function (ctl) {
+          box.widget = ctl || {};
+          const cap = fig && fig.querySelector("figcaption");
+          if (cap) cap.textContent = "Интерактивный рисунок. " + (m.caption || "");
+        });
+      })
+      .catch(function (e) { console.error(e); (fig || box).remove(); });
+  });
+
   // ссылка «рис. 4.1, б» → интерактивный рисунок переходит в состояние панели «б»
   document.addEventListener("click", function (ev) {
     const a = ev.target.closest && ev.target.closest('a[href^="#fig:"]');

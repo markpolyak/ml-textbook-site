@@ -1,10 +1,11 @@
-// Интерактивный рис. «Сигмоида и её производная» (гл. 7, fig:sigmoid).
+// Дополнительный интерактивный рисунок гл. 7 (только на сайте, без рисунка в PDF), к примеру в разд. 7.5
+// «Максимум правдоподобия»: блок ::: {.web-widget name="logreg_three"} в book1/src/07_logreg.md.
 // Три объекта с одним признаком: x = 1, 2, 3, метки −1, +1, +1; модель h = θ0 + θ1·x.
 // Слева — вероятность класса +1, σ(h), и вероятность правильного ответа σ(M) для каждого объекта;
 // справа — логистическая потеря ln(1 + e^(−M)) (разд. 7.3) как функция отступа.
-import { chart, el, path, fmt, slider, html, sigma } from "./lib.js";
+import { chart, el, path, fmt, slider, html, button, sigma } from "./lib.js";
 
-export const caption = "Сигмоида на трёх объектах (x = 1, 2, 3, метки −1, +1, +1): вероятность класса +1, " +
+export const caption = "Логистическая регрессия на трёх объектах (x = 1, 2, 3, метки −1, +1, +1): вероятность класса +1, " +
   "равная σ(θ₀ + θ₁x), отступы объектов и их логистические потери";
 export const summary = "Меняйте θ₀ и θ₁; пересчитываются вероятности, отступы и логистические потери трёх объектов.";
 
@@ -15,6 +16,7 @@ export default function mount(box) {
   const ctl = html("div", { class: "widget-controls" }, box);
   const t0 = slider(ctl, { label: "θ₀", min: -10, max: 6, step: 0.1, value: -3, fmt: (v) => fmt(v, 1) }, draw);
   const t1 = slider(ctl, { label: "θ₁", min: -3, max: 6, step: 0.1, value: 2, fmt: (v) => fmt(v, 1) }, draw);
+  button(ctl, "Сбросить", () => { t0.set(-3); t1.set(2); draw(); });
   const readout = html("p", { class: "widget-readout" }, ctl);
   const panels = html("div", { class: "widget-panels widget-2col" }, box);
   const a = chart(html("div", {}, panels), { w: 300, h: 230, x: [0, 4], y: [-0.05, 1.05], xt: [0, 1, 2, 3, 4], yt: [0, 0.5, 1],
@@ -32,9 +34,9 @@ export default function mount(box) {
   const marks = el("g", {}, b.plot);
   const table = html("table", { class: "widget-table" }, box);
   html("p", { class: "widget-hint" }, box,
-    "Закрашенные кружки — объекты класса +1, светлые — класса −1. Вертикальный отрезок у объекта — " +
-    "вероятность правильного ответа σ(M): у объекта класса +1 она равна σ(h), у объекта класса −1 она равна " +
-    "1 − σ(h). Оранжевая вертикаль — точка, в которой h = 0. Положительный отступ — верный ответ, и чем он больше, тем меньше потеря.");
+    "Закрашенные кружки — объекты класса +1, светлые — класса −1. Длина вертикального отрезка от объекта " +
+    "до сигмоиды — вероятность неправильного ответа 1 − σ(M). Серый пунктир — уровень 0,5, оранжевый пунктир " +
+    "отмечает точку, в которой h = 0. Положительный отступ означает правильный ответ, и чем он больше, тем меньше потеря.");
 
   function draw() {
     const a0 = t0.value, a1 = t1.value;
@@ -60,7 +62,7 @@ export default function mount(box) {
     table.innerHTML = "<tr><th>x</th><th>y</th><th>h</th><th>отступ M = yh</th><th>σ(M)</th><th>потеря</th></tr>" + rows.join("") +
       `<tr><td colspan="5">сумма потерь</td><td>${fmt(total, 3)}</td></tr>`;
     const errors = XS.filter((x, i) => YS[i] * (a0 + a1 * x) <= 0).length;
-    readout.textContent = (isFinite(xb) ? `разделяющая точка x = ${fmt(xb)}; ` : "") + `ошибок: ${errors}; сумма потерь ${fmt(total, 3)}`;
+    readout.textContent = (isFinite(xb) ? `разделяющая точка x = ${fmt(xb)}; ` : "") + `ошибок ${errors} из ${XS.length}; сумма потерь ${fmt(total, 3)}`;
   }
   draw();
 }

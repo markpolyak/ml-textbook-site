@@ -446,6 +446,7 @@ pre.cite-bib { overflow-x: auto; }
 .widget .sw { display: inline-block; width: 0.8em; height: 0.8em; margin-right: 0.3em; border-radius: 0.15em; vertical-align: -0.05em; }
 .widget .sw0 { background: var(--accent); }
 .widget .sw1 { background: #d55e00; }
+.widget .sw2 { background: #009e73; }
 .widget .sw-muted { background: var(--muted); }
 .widget .sw-text { background: var(--text); }
 .widget .sw-sum { background: #9a9a9a; }
@@ -482,6 +483,7 @@ pre.cite-bib { overflow-x: auto; }
 .wg-handle-f, .wg-handle-o { cursor: grab; }
 .wg-s0 { stroke: var(--accent); }
 .wg-s1 { stroke: #d55e00; }
+.wg-s2 { stroke: #009e73; }   /* третий цвет палитры Окабе — Ито */
 .wg-sm { stroke: var(--muted); }
 .wg-st { stroke: var(--text); }
 .wg-fill0 { fill: var(--accent); }

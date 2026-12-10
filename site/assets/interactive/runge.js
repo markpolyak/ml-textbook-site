@@ -39,7 +39,7 @@ export default function mount(box) {
 
   const xs = Array.from({ length: 401 }, (_, i) => -2 + 4 * i / 400);
   el("path", { d: path(a, xs.map((x) => [x, f(x)])), class: "wg-curve wg-sm wg-thick" }, a.plot);
-  const poly = el("path", { class: "wg-curve wg-s1" }, a.plot);
+  const poly = el("path", { class: "wg-curve wg-s2" }, a.plot);
   for (const x of X) el("circle", { cx: a.X(x), cy: a.Y(f(x)), r: 3.2, class: "wg-dot wg-st" }, a.plot);
   for (const x of XT) el("path", { d: `M${a.X(x) - 3} ${a.Y(f(x)) - 3}l6 6m0 -6l-6 6`, class: "wg-cross wg-st" }, a.plot);
 
@@ -48,11 +48,12 @@ export default function mount(box) {
   const cur = el("line", { class: "wg-cursor" }, b.plot);
   const pTr = el("circle", { r: 4, class: "wg-fill0" }, b.plot), pTe = el("circle", { r: 4, class: "wg-fill1" }, b.plot);
   const legend = html("p", { class: "widget-legend" }, box);
-  legend.innerHTML = '<span class="sw sw-muted"></span>f(x) &nbsp; <span class="sw sw1"></span>многочлен, ошибка на контроле ' +
-    '&nbsp; <span class="sw sw0"></span>ошибка на обучении &nbsp; ○ обучающая выборка &nbsp; × контрольная выборка';
+  legend.innerHTML = '<span class="sw sw-muted"></span>f(x) &nbsp; <span class="sw sw2"></span>многочлен &nbsp; ' +
+    '<span class="sw sw0"></span>ошибка на обучении &nbsp; <span class="sw sw1"></span>ошибка на контроле &nbsp; ○ обучающая выборка &nbsp; × контрольная выборка';
   html("p", { class: "widget-hint" }, box,
-    "С ростом степени ошибка на обучающей выборке падает до нуля (при d = 14 многочлен проходит через все 15 точек), " +
-    "а ошибка на контроле сначала падает, затем растёт: многочлен начинает колебаться между точками, особенно у краёв отрезка.");
+    "Обучающая выборка — 15 равноотстоящих точек отрезка [−2; 2], контрольная — середины между ними. " +
+    "Пунктир на рисунке б отмечает выбранную степень, точки на нём — ошибки многочлена с рисунка а. " +
+    "При d = 14 ошибка на обучении равна нулю; на логарифмической шкале ноль не изобразить, и точка стоит у нижнего края.");
 
   function draw() {
     const d = deg.value, F = fits[d];
@@ -62,7 +63,8 @@ export default function mount(box) {
     cur.setAttribute("y1", b.Y(-3.5)); cur.setAttribute("y2", b.Y(2.5));
     pTr.setAttribute("cx", b.X(d)); pTr.setAttribute("cy", b.Y(lg(F.tr)));
     pTe.setAttribute("cx", b.X(d)); pTe.setAttribute("cy", b.Y(lg(F.te)));
-    readout.textContent = `ошибка на обучении ${fmt(F.tr, 4)}, на контроле ${fmt(F.te, 4)}`;
+    const q = (v) => fmt(v, v < 1 ? 4 : 1);
+    readout.textContent = `ошибка на обучении ${q(F.tr)}, на контроле ${q(F.te)}`;
   }
   draw();
   return { show: (k) => { const n = { "а": pa, "б": pb }[k]; if (n) flash(n); } };
