@@ -3,16 +3,18 @@
 //   Q(θ) = (θ − c)ᵀ A (θ − c),  c = (2; 1),  A = [[1,4; 0,5]; [0,5; 1]].
 // Штраф: L2 — λ‖θ‖², L1 — λ‖θ‖₁, эластичная сеть — λ(½‖θ‖₁ + ½‖θ‖²).
 // Плоский вид: линии уровня Q и области штрафа, касание в минимуме Q + λR, путь минимума по λ.
-// Объёмный вид (как рисунки к лекции constraint3D_l1/l2): чаша Q и поверхность штрафа λR
-// (пирамида для L1) в одних осях, их линии уровня на дне; касающиеся эллипс и ромб (круг)
-// выделены на дне и подняты на свои поверхности. Сумма Q + λR — по переключателю.
-// Панели PDF (ограничение t = 1): а) круг θ₁² + θ₂² ≤ 1 — L2 при λ = 2,1, касание в (0,87; 0,50);
+// Объёмный вид: чаша Q и тело над допустимой областью {R ≤ R(θ*)} (жёсткое ограничение радиуса t,
+// как в PDF): цилиндр для L2, призма с ромбом в основании для L1; решение — самая низкая точка чаши
+// внутри тела: эллипс касания на чаше и граница области на боковой поверхности тела на одной высоте Q(θ*)
+// касаются в этой точке. Минимум суммы Q + λR — над той же точкой θ*, на высоте Q(θ*) + λR(θ*). Поверхность штрафа λR (пирамида для L1)
+// и сумма Q + λR — по флажкам; высоту поверхности штрафа с высотой чаши не сравнивают.
+// Панели PDF (ограничение t = 1): а) круг θ₁² + θ₂² ≤ 1 — L2 при λ = 2,125, касание в (0,87; 0,50);
 // б) ромб |θ₁| + |θ₂| ≤ 1 — L1 при λ = 3,8, касание в вершине (1; 0). Рисунок открывается в состоянии а.
 
 export const caption = "Регуляризация как ограничение: линии уровня суммы квадратов остатков " +
-  "и область штрафа касаются в точке минимума; а — L2, область — круг (гребневая регрессия); " +
-  "б — L1, область — ромб (LASSO). На объёмном рисунке — поверхность суммы квадратов остатков " +
-  "и поверхность штрафа (для L1 — пирамида)";
+  "и допустимая область радиуса t касаются в точке решения; а — L2, область — круг (гребневая регрессия); " +
+  "б — L1, область — ромб (LASSO). На объёмном рисунке — чаша суммы квадратов остатков и цилиндр (L2) " +
+  "или призма (L1) над допустимой областью; решение — самая низкая точка чаши внутри них";
 export const summary = "Меняйте λ и вид штрафа (L2, L1, эластичная сеть) и поворачивайте объёмный рисунок.";
 
 const PLOTLY = "https://cdn.jsdelivr.net/npm/plotly.js-gl3d-dist-min@2.35.2/plotly-gl3d.min.js";
@@ -21,8 +23,8 @@ const A = [[1.4, 0.5], [0.5, 1.0]];
 const AC = [A[0][0] * C[0] + A[0][1] * C[1], A[1][0] * C[0] + A[1][1] * C[1]];
 const LO = -3.2, HI = 4.8;                 // плоский вид: помещаются ромб при λ = 0 и эллипсы при больших λ
 const LO3 = -3, HI3 = 4.5, ZMAX = 12;      // объёмный вид: поверхности обрезаны сверху на ZMAX
-const LMAX = 8, LSTEP = 0.05, LDEF = 2.1;
-const PANELS = { "а": ["l2", 2.1], "б": ["l1", 3.8] };     // состояния панелей рисунка из PDF
+const LMAX = 8, LSTEP = 0.005, LDEF = 2.125;
+const PANELS = { "а": ["l2", 2.125], "б": ["l1", 3.8] };     // состояния панелей рисунка из PDF
 const BLUE = "#1b4f9c", ORANGE = "#d55e00";
 
 const KINDS = {
@@ -121,8 +123,8 @@ export default async function mount(box) {
   box.innerHTML = `
     <div class="widget-controls">
       <div class="widget-panel-btns widget-row">как на рисунке из PDF:
-        <button type="button" class="widget-btn" data-panel="а">а) L2, круг, λ = 2,1</button>
-        <button type="button" class="widget-btn" data-panel="б">б) L1, ромб, λ = 3,8</button>
+        <button type="button" class="widget-btn" data-panel="а">а) L2, круг, t = 1</button>
+        <button type="button" class="widget-btn" data-panel="б">б) L1, ромб, t = 1</button>
       </div>
       <fieldset class="widget-kind">
         ${Object.keys(KINDS).map((k, i) => `<label><input type="radio" name="reg-kind" value="${k}"${i ? "" : " checked"}> ${KINDS[k].name}</label>`).join("")}
@@ -139,24 +141,27 @@ export default async function mount(box) {
     <div class="widget-panels">
       <div class="widget-plane"></div>
       <div class="widget-hint">
-        <p>На плоском рисунке — линии уровня суммы квадратов остатков (эллипсы с центром в решении МНК)
-        и граница области штрафа, которая касается одного из эллипсов в точке минимума. Пунктир показывает,
-        как точка минимума смещается от решения МНК к началу координат, точке (0; 0), пока λ растёт от 0
-        до выбранного значения.</p>
-        <p>На объёмном рисунке те же величины показаны поверхностями: чаша — сумма квадратов остатков,
-        вторая поверхность — штраф (для L1 это пирамида). Эллипс касания нарисован на чаше и под ней,
-        на плоскости весов θ₁, θ₂. Ромб касания — горизонтальное сечение пирамиды, он нарисован на ней
-        и под ней. Рисунок можно поворачивать мышью.</p>
-        <p>В LASSO вершины ромба лежат на осях. При достаточно большом λ эллипс касается ромба в вершине,
-        точка минимума оказывается на оси, и один из весов становится равным нулю.</p>
+        <p>Эллипсы — линии уровня суммы квадратов остатков с центром в решении МНК (синяя точка). Закрашена допустимая
+        область радиуса t (жёсткое ограничение) — круг для L2, ромб для L1; отрезок t — от начала координат
+        до границы области. Оранжевая точка — решение, в ней эллипс касается границы области. Радиус t подобран по выбранному λ так, что решения задач с жёстким
+        и мягким ограничением совпадают. Пунктир — путь решения от решения МНК, пока λ растёт от 0
+        до выбранного значения, а t уменьшается.</p>
       </div>
       <div class="widget-3dwrap">
-        <div class="widget-3d" aria-label="Поверхности суммы квадратов остатков и штрафа"></div>
+        <div class="widget-3d" aria-label="Чаша суммы квадратов остатков и цилиндр или призма над допустимой областью"></div>
         <fieldset class="widget-show">
           <label><input type="checkbox" value="q" checked> <span class="sw" style="background:${BLUE}"></span>сумма квадратов остатков</label>
-          <label><input type="checkbox" value="r" checked> <span class="sw" style="background:${ORANGE}"></span>штраф</label>
-          <label><input type="checkbox" value="s"> <span class="sw sw-sum"></span>их сумма</label>
+          <label><input type="checkbox" value="c" checked> <span class="sw" style="background:${ORANGE};opacity:.45"></span>допустимая область (жёсткое ограничение)</label>
+          <label><input type="checkbox" value="r"> <span class="sw" style="background:${ORANGE}"></span>штраф (мягкое ограничение)</label>
+          <label><input type="checkbox" value="s"> <span class="sw sw-sum"></span>сумма квадратов остатков и штрафа</label>
         </fieldset>
+        <p class="widget-hint">Чаша — сумма квадратов остатков. Над допустимой областью стоит цилиндр (для L2)
+        или призма с ромбом в основании (для L1). Решение задачи с жёстким ограничением — самая низкая точка
+        чаши внутри цилиндра или призмы, и на этой высоте эллипс на чаше касается их боковой поверхности.
+        Флажками можно включить поверхность штрафа (для L1 — пирамида) и поверхность суммы квадратов остатков
+        и штрафа, то есть функционала мягкого ограничения. Самая низкая точка этой поверхности лежит над тем же
+        решением, но выше точки на чаше: к сумме квадратов остатков добавлен штраф. Пунктир соединяет обе точки.
+        Рисунок поворачивается мышью.</p>
       </div>
     </div>`;
 
@@ -168,7 +173,7 @@ export default async function mount(box) {
   const readout = box.querySelector(".widget-readout");
   const plane = box.querySelector(".widget-plane");
   const surf = box.querySelector(".widget-3d");
-  const show = { q: true, r: true, s: false };
+  const show = { q: true, c: true, r: false, s: false };
   let kind = "l2";
 
   // ── плоский вид (SVG)
@@ -188,6 +193,12 @@ export default async function mount(box) {
   const trail = el("path", { fill: "none", "stroke-width": 1.4, "stroke-dasharray": "4 3" }, g);
   const ols = el("circle", { cx: X(C[0]), cy: Y(C[1]), r: 3.5 }, g);
   const opt = el("circle", { r: 5 }, g);
+  // радиус допустимой области t: отрезок от начала координат вниз по оси θ₂ до границы
+  // (для L2 — радиус круга, для L1 — расстояние до вершины ромба)
+  const rad = el("g", {}, g);
+  const radLine = el("line", { "stroke-width": 2.2 }, rad);
+  const radTick = el("line", { "stroke-width": 2.2 }, rad);
+  const radLab = el("text", { "font-size": 13, "font-style": "italic", "paint-order": "stroke", "stroke-width": 3 }, rad);
   const frame = el("rect", { x: M, y: M, width: W - 2 * M, height: W - 2 * M, fill: "none" }, svg);
   const labels = el("g", { "font-size": 12, "text-anchor": "middle" }, svg);
   for (let v = -3; v <= 4; v++) {
@@ -202,7 +213,7 @@ export default async function mount(box) {
 
   function draw() {
     const lam = +slider.value;
-    out.textContent = fmt(lam);
+    out.textContent = lam.toFixed(3).replace(/\.?0+$/, "").replace(".", ",");
     ratioOut.textContent = fmt(ratio);
     ratioBox.hidden = kind !== "en";
     formula.innerHTML = kind === "l2" ? "штраф λ‖θ‖₂², где ‖θ‖₂² — квадрат длины вектора весов"
@@ -232,12 +243,26 @@ export default async function mount(box) {
     opt.setAttribute("cx", X(t[0]));
     opt.setAttribute("cy", Y(t[1]));
     const pts = [];
-    for (let l = 0; l <= lam + 1e-9; l += LSTEP) pts.push(solve(kind, l));
+    for (let l = 0; l < lam; l += 0.05) pts.push(solve(kind, l));
+    pts.push(t);
     trail.setAttribute("d", d(pts));
     trail.setAttribute("stroke", ORANGE);
 
     const zero = weights(kind).l1 > 0 && lam > 0 ? [0, 1].filter((j) => Math.abs(t[j]) < 5e-4) : [];
-    readout.innerHTML = `минимум: θ₁ = ${fmt(t[0])}, θ₂ = ${fmt(t[1])}; ` +
+    const tr = kind === "l2" ? Math.hypot(t[0], t[1]) : kind === "l1" ? Math.abs(t[0]) + Math.abs(t[1]) : null;
+    rad.setAttribute("display", tr !== null && lam > 0 && tr > 0.05 ? "inline" : "none");
+    if (tr !== null) {
+      radLine.setAttribute("x1", X(0)); radLine.setAttribute("y1", Y(0));
+      radLine.setAttribute("x2", X(0)); radLine.setAttribute("y2", Y(-tr));
+      radTick.setAttribute("x1", X(0) - 5); radTick.setAttribute("x2", X(0) + 5);
+      radTick.setAttribute("y1", Y(-tr)); radTick.setAttribute("y2", Y(-tr));
+      for (const e of [radLine, radTick]) e.setAttribute("stroke", text);
+      radLab.setAttribute("x", X(0) + 7); radLab.setAttribute("y", Y(-tr / 2) + 5);
+      radLab.setAttribute("fill", text); radLab.setAttribute("stroke", css("--bg-soft"));
+      radLab.textContent = "t";
+    }
+    readout.innerHTML = `решение: θ₁ = ${fmt(t[0])}, θ₂ = ${fmt(t[1])}; ` +
+      (tr !== null && lam > 0 ? `радиус допустимой области t = ${fmt(tr)}; ` : "") +
       `сумма квадратов остатков больше, чем у МНК, на ${fmt(q)}` +
       (zero.length ? `; <b>${zero.length === 2 ? "оба веса обнулены" : "вес θ" + (zero[0] ? "₂" : "₁") + " обнулён"}</b>` : "");
 
@@ -317,7 +342,18 @@ export default async function mount(box) {
       data.push(psurf(param(range(f0, fmax, 40), ring, (v) => v), [[0, "#555555"], [1, "#dddddd"]],
         { start: f0 + 0.75, end: ZMAX, size: 1.5 }, 0.55));
     }
-    // касающиеся эллипс и граница области: на дне и на своих поверхностях
+    // боковая поверхность тела над допустимой областью {R ≤ R(θ*)}: решение — самая низкая точка чаши внутри
+    const clamp = (p) => [Math.min(HI3, Math.max(LO3, p[0])), Math.min(HI3, Math.max(LO3, p[1]))];
+    const hc = Math.min(ZMAX, q + 4);
+    if (show.c && s > 1e-6 && lam > 0) {
+      const b = region(kind, s, 240).map(clamp);
+      data.push({ type: "surface", x: [b.map((p) => p[0]), b.map((p) => p[0])], y: [b.map((p) => p[1]), b.map((p) => p[1])],
+        z: [b.map(() => 0), b.map(() => hc)], surfacecolor: [b.map(() => 0), b.map(() => 0)],
+        colorscale: [[0, ORANGE], [1, ORANGE]], showscale: false, opacity: 0.28, hoverinfo: "skip" });
+      data.push(lines(b, hc, ORANGE, 2));
+    }
+    // касающиеся эллипс и граница области: на плоскости весов; эллипс — на чаше, граница — на боковой
+    // поверхности тела на той же высоте (там они касаются) и, если включена, на поверхности штрафа
     const e = inside(ellipse(q)), r = inside(region(kind, s));
     if (q > 1e-6) {
       data.push(lines(e, 0, accent, 5));
@@ -325,9 +361,18 @@ export default async function mount(box) {
     }
     if (s > 1e-6 && lam > 0) {
       data.push(lines(r, 0, ORANGE, 5));
-      if (show.r && lam * s <= ZMAX) data.push(lines(r, lam * s, ORANGE, 5));
+      if (show.c && q <= ZMAX) data.push(lines(r, q, ORANGE, 5));
+      if (show.r && lam * s <= ZMAX) data.push(lines(r, lam * s, ORANGE, 3));
     }
-    const top = Math.min(ZMAX, Math.max(show.q ? q : 0, show.r ? lam * s : 0, show.s ? q + lam * s : 0));
+    if ((show.q || show.c) && q <= ZMAX) {
+      data.push({ type: "scatter3d", mode: "markers", x: [t[0]], y: [t[1]], z: [q],
+        marker: { size: 6, color: ORANGE }, hoverinfo: "skip" });
+    }
+    if (show.s && q + lam * s <= ZMAX) {         // минимум суммы — над той же точкой, но выше
+      data.push({ type: "scatter3d", mode: "markers", x: [t[0]], y: [t[1]], z: [q + lam * s],
+        marker: { size: 6, color: "#555555" }, hoverinfo: "skip" });
+    }
+    const top = Math.min(ZMAX, Math.max(show.q || show.c ? q : 0, show.r ? lam * s : 0, show.s ? q + lam * s : 0));
     data.push({ type: "scatter3d", mode: "lines", x: [t[0], t[0]], y: [t[1], t[1]], z: [0, top],
       line: { color: text, width: 3, dash: "dash" }, hoverinfo: "skip" });
     data.push({ type: "scatter3d", mode: "markers", x: [t[0], C[0]], y: [t[1], C[1]], z: [0, 0],
