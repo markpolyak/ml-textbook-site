@@ -177,11 +177,14 @@
         det.appendChild(img);
         if (cap) {
           // подпись из PDF — в свёрнутый блок (без номера), на её место — подпись из модуля
+          // копируем узлы, а не textContent: в формуле KaTeX есть скрытый исходный TeX и MathML
           const p = document.createElement("p");
-          p.textContent = cap.textContent.replace(NUM, "");
+          cap.childNodes.forEach(function (n) { p.appendChild(n.cloneNode(true)); });
+          const first = p.firstChild;
+          if (first && first.nodeType === 3) first.textContent = first.textContent.replace(NUM, "");
           det.appendChild(p);
           if (mod.caption) {
-            const num = cap.textContent.match(NUM);
+            const num = (cap.firstChild && cap.firstChild.nodeType === 3 ? cap.firstChild.textContent : "").match(NUM);
             cap.textContent = (num ? num[0] : "") + mod.caption;
             cap.removeAttribute("aria-hidden");
           }
