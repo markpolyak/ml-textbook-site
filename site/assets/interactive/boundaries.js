@@ -95,7 +95,11 @@ export default function mount(box) {
   const plane = html("div", {}, box);
   html("p", { class: "widget-hint" }, box,
     "Пунктир — граница из текста (x₁ + x₂ = 3 в примере а, x₁² + x₂² = 1 в примере б), по ней размечены " +
-    "исходные объекты; сплошная линия — граница, которую модель нашла по объектам. " +
+    "исходные объекты; сплошная линия — граница, которую модель нашла по объектам. Объект, добавленный " +
+    "по другую сторону пунктира, — ошибка разметки, и видно, как она сдвигает найденную границу. " +
+    "В примере а признаки x₁², x₂² тоже разделяют классы: граница — дуга эллипса, " +
+    "близкая к прямой. В примере б прямая не может отделить объекты внутри круга, и модель относит все объекты " +
+    "к классу +1, которого больше. " +
     "Щелчок по пустому месту добавляет объект выбранного класса, точки можно перетаскивать, перетаскивание " +
     "за границу рамки координат удаляет точку. Синий фон — модель уверена в классе +1, оранжевый — в классе −1. C — обратный " +
     "коэффициент регуляризации, как в LogisticRegression: при большом C и разделимых классах веса растут, " +
@@ -168,7 +172,8 @@ export default function mount(box) {
     }
     ctx.putImageData(im, 0, 0);
     img.setAttribute("href", canvas.toDataURL());
-    bound.setAttribute("d", t ? contour(h, 80, lo, hi).map((s) => path(c, s)).join("") : "");
+    const segs = t ? contour(h, 80, lo, hi) : [];
+    bound.setAttribute("d", segs.map((s) => path(c, s)).join(""));
     dots.replaceChildren();
     for (const p of pts) el("circle", { cx: c.X(p[0]), cy: c.Y(p[1]), r: 5, class: p[2] > 0 ? "wg-fill0 wg-handle-f" : "wg-dot wg-s1 wg-handle-o" }, dots);
     if (!t) { readout.textContent = "нужны объекты обоих классов"; return; }
@@ -178,6 +183,10 @@ export default function mount(box) {
     readout.innerHTML = `h = ${fmt(t[0])} ${t[1] < 0 ? "−" : "+"} ${fmt(Math.abs(t[1]))}${names[0]} ${t[2] < 0 ? "−" : "+"} ` +
       `${fmt(Math.abs(t[2]))}${names[1]}; ошибок ${errors} из ${pts.length}; средняя логистическая потеря ${fmt(ll, 3)}; ` +
       `длина вектора весов ${fmt(Math.hypot(t[1], t[2]))}`;
+    if (!segs.length) {
+      readout.innerHTML += `. Граница h = 0 лежит за пределами рисунка: модель относит все объекты к классу ` +
+        `${h((lo + hi) / 2, (lo + hi) / 2) > 0 ? "+1" : "−1"}`;
+    }
   }
   showPanel("а");
   return { show: showPanel };
