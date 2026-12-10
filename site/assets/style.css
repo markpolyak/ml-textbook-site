@@ -107,6 +107,8 @@ a:hover { text-decoration-thickness: 2px; }
 
 .search-panel {
   position: sticky; top: var(--top-h); z-index: 19;
+  /* длинный список результатов прокручивается внутри панели, страница под ней стоит на месте */
+  max-height: calc(100vh - var(--top-h)); overflow-y: auto; overscroll-behavior: contain;
   padding: 1rem; background: var(--bg); border-bottom: 1px solid var(--line);
   font-family: "PT Sans", system-ui, sans-serif;
 }
