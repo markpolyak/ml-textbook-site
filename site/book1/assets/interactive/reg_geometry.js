@@ -6,10 +6,13 @@
 // Объёмный вид (как рисунки к лекции constraint3D_l1/l2): чаша Q и поверхность штрафа λR
 // (пирамида для L1) в одних осях, их линии уровня на дне; касающиеся эллипс и ромб (круг)
 // выделены на дне и подняты на свои поверхности. Сумма Q + λR — по переключателю.
+// Панели PDF (ограничение t = 1): а) круг θ₁² + θ₂² ≤ 1 — L2 при λ = 2,1, касание в (0,87; 0,50);
+// б) ромб |θ₁| + |θ₂| ≤ 1 — L1 при λ = 3,8, касание в вершине (1; 0). Рисунок открывается в состоянии а.
 
 export const caption = "Регуляризация как ограничение: линии уровня суммы квадратов остатков " +
-  "и области штрафа (L2 — круг, L1 — ромб) касаются в точке минимума. На объёмном рисунке — " +
-  "поверхность суммы квадратов остатков и поверхность штрафа (для L1 — пирамида)";
+  "и область штрафа касаются в точке минимума; а — L2, область — круг (гребневая регрессия); " +
+  "б — L1, область — ромб (LASSO). На объёмном рисунке — поверхность суммы квадратов остатков " +
+  "и поверхность штрафа (для L1 — пирамида)";
 export const summary = "Меняйте λ и вид штрафа (L2, L1, эластичная сеть) и поворачивайте объёмный рисунок.";
 
 const PLOTLY = "https://cdn.jsdelivr.net/npm/plotly.js-gl3d-dist-min@2.35.2/plotly-gl3d.min.js";
@@ -18,7 +21,8 @@ const A = [[1.4, 0.5], [0.5, 1.0]];
 const AC = [A[0][0] * C[0] + A[0][1] * C[1], A[1][0] * C[0] + A[1][1] * C[1]];
 const LO = -3.2, HI = 4.8;                 // плоский вид: помещаются ромб при λ = 0 и эллипсы при больших λ
 const LO3 = -3, HI3 = 4.5, ZMAX = 12;      // объёмный вид: поверхности обрезаны сверху на ZMAX
-const LMAX = 8, LSTEP = 0.05, LDEF = 1.5;
+const LMAX = 8, LSTEP = 0.05, LDEF = 2.1;
+const PANELS = { "а": ["l2", 2.1], "б": ["l1", 3.8] };     // состояния панелей рисунка из PDF
 const BLUE = "#1b4f9c", ORANGE = "#d55e00";
 
 const KINDS = {
@@ -116,6 +120,10 @@ export default async function mount(box) {
   box.classList.add("widget-reg");
   box.innerHTML = `
     <div class="widget-controls">
+      <div class="widget-panel-btns widget-row">как на рисунке из PDF:
+        <button type="button" class="widget-btn" data-panel="а">а) L2, круг, λ = 2,1</button>
+        <button type="button" class="widget-btn" data-panel="б">б) L1, ромб, λ = 3,8</button>
+      </div>
       <fieldset class="widget-kind">
         ${Object.keys(KINDS).map((k, i) => `<label><input type="radio" name="reg-kind" value="${k}"${i ? "" : " checked"}> ${KINDS[k].name}</label>`).join("")}
       </fieldset>
@@ -201,6 +209,10 @@ export default async function mount(box) {
       : kind === "l1" ? "штраф λ‖θ‖₁ = λ(|θ₁| + |θ₂|)"
       : `штраф λ₁‖θ‖₁ + λ₂‖θ‖₂², где λ₁ = rλ = ${fmt(ratio * lam)}, λ₂ = (1 − r)λ = ${fmt((1 - ratio) * lam)}; ` +
         "при r = 1 — LASSO, при r = 0 — гребневая регрессия";
+    box.querySelectorAll("[data-panel]").forEach(function (b) {
+      const p = PANELS[b.dataset.panel];
+      b.classList.toggle("on", p[0] === kind && Math.abs(p[1] - lam) < 1e-9);
+    });
     const t = solve(kind, lam);
     const q = Q(t[0], t[1]), s = penalty(kind, t[0], t[1]);
     const text = css("--text"), muted = css("--muted"), line = css("--line"), accent = css("--accent");
@@ -350,6 +362,20 @@ export default async function mount(box) {
   new MutationObserver(draw).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
   matchMedia("(prefers-color-scheme: dark)").addEventListener("change", draw);
 
+  // состояние панели рисунка из PDF: вид штрафа и λ
+  function showPanel(letter) {
+    const p = PANELS[letter];
+    if (!p) return;
+    kind = p[0];
+    slider.value = p[1];
+    box.querySelectorAll("input[name=reg-kind]").forEach(function (r) { r.checked = r.value === kind; });
+    draw();
+  }
+
+  box.querySelectorAll("[data-panel]").forEach(function (b) {
+    b.addEventListener("click", function () { showPanel(b.dataset.panel); });
+  });
+
   draw();
   try {
     Plotly = await loadPlotly();
@@ -357,4 +383,5 @@ export default async function mount(box) {
   } catch (e) {
     surf.textContent = "Объёмный рисунок не загрузился (нет доступа к cdn.jsdelivr.net).";
   }
+  return { show: showPanel };
 }

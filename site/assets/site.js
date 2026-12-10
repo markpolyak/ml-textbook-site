@@ -155,24 +155,50 @@
   }
 
   // интерактивные рисунки: <img data-widget="имя"> → модуль assets/interactive/имя.js.
-  // Модуль экспортирует mount(box, img); картинка остаётся запасным вариантом, если модуль не загрузился.
+  // Модуль экспортирует mount(box, img) и подпись caption; mount может вернуть { show(буква) } —
+  // перевести рисунок в состояние панели «а», «б», … рисунка из PDF. Картинка из PDF уходит
+  // в свёрнутый блок под подписью; если модуль не загрузился, она остаётся на месте.
   const base = document.currentScript ? document.currentScript.src : location.href;
+  const NUM = /^\s*Рис\.\s*[\dА-Я]+\.\d+\.\s*/;
   document.querySelectorAll("img[data-widget]").forEach(function (img) {
+    const fig = img.closest("figure");
     const box = document.createElement("div");
     box.className = "widget";
     img.parentNode.insertBefore(box, img);
+    let mod;
     import(new URL("interactive/" + img.dataset.widget + ".js", base).href)
-      .then(function (m) {
-        // своя подпись для сайта: номер («Рис. 6.2.») остаётся, текст — из модуля
-        const cap = img.closest("figure") && img.closest("figure").querySelector("figcaption");
-        if (m.caption && cap) {
-          const num = cap.textContent.match(/^\s*Рис\.\s*[\dА-Я]+\.\d+\.\s*/);
-          cap.textContent = (num ? num[0] : "") + m.caption;
-          cap.removeAttribute("aria-hidden");
+      .then(function (m) { mod = m; return m.default(box, img); })
+      .then(function (ctl) {
+        box.widget = ctl || {};
+        const cap = fig && fig.querySelector("figcaption");
+        const det = document.createElement("details");
+        det.className = "widget-static";
+        det.innerHTML = "<summary>Рисунок из печатной версии</summary>";
+        det.appendChild(img);
+        if (cap) {
+          // подпись из PDF — в свёрнутый блок (без номера), на её место — подпись из модуля
+          const p = document.createElement("p");
+          p.textContent = cap.textContent.replace(NUM, "");
+          det.appendChild(p);
+          if (mod.caption) {
+            const num = cap.textContent.match(NUM);
+            cap.textContent = (num ? num[0] : "") + mod.caption;
+            cap.removeAttribute("aria-hidden");
+          }
         }
-        return m.default(box, img);
+        (cap || box).after(det);
       })
-      .then(function () { img.hidden = true; })
       .catch(function (e) { console.error(e); box.remove(); });
+  });
+
+  // ссылка «рис. 4.1, б» → интерактивный рисунок переходит в состояние панели «б»
+  document.addEventListener("click", function (ev) {
+    const a = ev.target.closest && ev.target.closest('a[href^="#fig:"]');
+    if (!a) return;
+    const next = a.nextSibling;
+    const m = next && next.nodeType === 3 && next.textContent.match(/^\s*,\s*([а-е])(?![а-яё])/);
+    const fig = document.getElementById(decodeURIComponent(a.getAttribute("href").slice(1)));
+    const box = fig && fig.querySelector(".widget");
+    if (m && box && box.widget && box.widget.show) box.widget.show(m[1]);
   });
 })();

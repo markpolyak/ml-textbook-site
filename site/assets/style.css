@@ -409,6 +409,16 @@ pre.cite-bib { overflow-x: auto; }
   font: 0.92rem/1.45 "PT Sans", system-ui, sans-serif; color: var(--text); text-align: left;
 }
 .widget [hidden] { display: none !important; }
+/* картинка из PDF под интерактивным рисунком — свёрнута */
+.widget-static { margin-top: 0.4rem; font: 0.85rem/1.45 "PT Sans", system-ui, sans-serif; color: var(--muted); }
+.widget-static summary { cursor: pointer; text-decoration: underline dotted; text-underline-offset: 0.2em; }
+.widget-static summary:hover { color: var(--accent); }
+.widget-static img { display: block; margin: 0.5rem auto 0; }
+.widget-static p { margin: 0.4rem 0 0; }
+/* подписи панелей «а) …», «б) …» над графиками */
+.widget-panel-title { margin: 0.5rem 0 0; text-align: center; font-weight: 700; }
+.widget-panel-btns { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; }
+.widget-btn.on { border-color: var(--accent); background: var(--accent-soft); }
 .widget-controls { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; align-items: center; }
 .widget-row { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; align-items: center; }
 .widget-kind { display: flex; flex-wrap: wrap; gap: 0.25rem 0.9rem; border: 0; margin: 0; padding: 0; }
@@ -472,6 +482,7 @@ pre.cite-bib { overflow-x: auto; }
 .wg-fill1 { fill: #d55e00; }
 .wg-inv { fill: var(--bg); }
 .wg-thick { stroke-width: 2.4; }
+.wg-lab-bg { paint-order: stroke; stroke: var(--bg-soft); stroke-width: 3px; stroke-linejoin: round; }
 .wg-dash { stroke-dasharray: 6 4; }
 .wg-faint { stroke-width: 1; opacity: 0.35; }
 
