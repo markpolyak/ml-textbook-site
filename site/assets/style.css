@@ -524,3 +524,14 @@ pre.cite-bib { overflow-x: auto; }
 .widget-metrics { border-collapse: collapse; margin-top: 0.5rem; font-size: 0.85rem; }
 .widget-metrics td { padding: 0.05rem 0; }
 .widget-metrics td + td { padding-left: 1rem; text-align: right; font-variant-numeric: tabular-nums; }
+
+/* подраздел только для сайта (8.7* и т. п.): свёрнут под заголовком, номер со звёздочкой */
+details.web-only-box { margin: 1.5rem 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+details.web-only-box > summary { cursor: pointer; list-style: none; }
+details.web-only-box > summary::-webkit-details-marker { display: none; }
+details.web-only-box > summary h2, details.web-only-box > summary h3 { display: inline; }
+details.web-only-box > summary::after { content: "дополнительный материал, показать"; display: block; margin: 0.2rem 0 0.6rem; color: var(--muted); font: 0.85rem "PT Sans", system-ui, sans-serif; }
+details.web-only-box[open] > summary::after { content: "дополнительный материал, скрыть"; }
+details.starred-box > summary::after { content: "углублённый материал, показать"; }
+details.starred-box[open] > summary::after { content: "углублённый материал, скрыть"; }
+details.web-only-box .header-section-number::after, a.web-only-link .num::after { content: "*"; }

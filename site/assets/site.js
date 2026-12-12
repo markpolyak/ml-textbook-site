@@ -212,6 +212,37 @@
       .catch(function (e) { console.error(e); (fig || box).remove(); });
   });
 
+  // подразделы только для сайта (::: {.web-only}, например 8.7*): свёрнуты под заголовком со звёздочкой;
+  // раскрываются по щелчку, по ссылке из оглавления и при переходе по адресу с якорем внутри
+  // (pandoc превращает такой блок с заголовком в <section class="web-only" id="…">)
+  // углублённые разделы (::: {.starred}, книга 3) сворачиваются так же, но с другой подписью
+  document.querySelectorAll(".web-only, .starred").forEach(function (div) {
+    const h = div.querySelector("h2, h3");
+    if (!h) return;
+    const det = document.createElement("details");
+    det.className = div.classList.contains("starred") ? "web-only-box starred-box" : "web-only-box";
+    const sum = document.createElement("summary");
+    div.insertBefore(det, div.firstChild);
+    sum.appendChild(h);
+    det.appendChild(sum);
+    while (det.nextSibling) det.appendChild(det.nextSibling);
+    const id = h.id || div.id;
+    if (id) {
+      document.querySelectorAll('a[href$="#' + id + '"]').forEach(function (a) {
+        a.classList.add("web-only-link");
+        a.addEventListener("click", function () { det.open = true; });
+      });
+    }
+  });
+  function openTarget() {
+    const id = decodeURIComponent(location.hash.slice(1));
+    const t = id && document.getElementById(id);
+    const det = t && t.closest("details.web-only-box");
+    if (det) { det.open = true; t.scrollIntoView(); }
+  }
+  window.addEventListener("hashchange", openTarget);
+  openTarget();
+
   // ссылка «рис. 4.1, б» → интерактивный рисунок переходит в состояние панели «б»
   document.addEventListener("click", function (ev) {
     const a = ev.target.closest && ev.target.closest('a[href^="#fig:"]');

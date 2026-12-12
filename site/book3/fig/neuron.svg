@@ -1,0 +1,257 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="286.344567pt" height="121.935118pt" viewBox="0 0 286.344567 121.935118" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-11T00:50:06.489925</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.8, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 121.935118 
+L 286.344567 121.935118 
+L 286.344567 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 29.786457 24.117165 
+Q 73.014803 39.225827 115.609893 54.11316 
+" clip-path="url(#p91bcc412f4)" style="fill: none; stroke: #000000; stroke-width: 0.6; stroke-linecap: round"/>
+    <path d="M 113.428596 51.867733 
+L 115.609893 54.11316 
+L 112.504773 54.510941 
+z
+" clip-path="url(#p91bcc412f4)" style="stroke: #000000; stroke-width: 0.6; stroke-linecap: round"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 29.786457 52.463622 
+Q 73.014803 55.950236 115.574501 59.38292 
+" clip-path="url(#p91bcc412f4)" style="fill: none; stroke: #000000; stroke-width: 0.6; stroke-linecap: round"/>
+    <path d="M 112.896116 57.762347 
+L 115.574501 59.38292 
+L 112.671011 60.553283 
+z
+" clip-path="url(#p91bcc412f4)" style="stroke: #000000; stroke-width: 0.6; stroke-linecap: round"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 29.786457 97.817953 
+Q 73.014803 82.709291 115.609893 67.821958 
+" clip-path="url(#p91bcc412f4)" style="fill: none; stroke: #000000; stroke-width: 0.6; stroke-linecap: round"/>
+    <path d="M 112.504773 67.424177 
+L 115.609893 67.821958 
+L 113.428596 70.067386 
+z
+" clip-path="url(#p91bcc412f4)" style="stroke: #000000; stroke-width: 0.6; stroke-linecap: round"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 126.164409 34.038425 
+Q 126.164409 41.125039 126.164409 47.540833 
+" clip-path="url(#p91bcc412f4)" style="fill: none; stroke: #000000; stroke-width: 0.6; stroke-linecap: round"/>
+    <path d="M 127.564409 44.740833 
+L 126.164409 47.540833 
+L 124.764409 44.740833 
+z
+" clip-path="url(#p91bcc412f4)" style="stroke: #000000; stroke-width: 0.6; stroke-linecap: round"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 126.164409 73.723465 
+C 129.547315 73.723465 132.792121 72.379422 135.184197 69.987346 
+C 137.576272 67.595271 138.920315 64.350465 138.920315 60.967559 
+C 138.920315 57.584653 137.576272 54.339847 135.184197 51.947772 
+C 132.792121 49.555696 129.547315 48.211654 126.164409 48.211654 
+C 122.781504 48.211654 119.536698 49.555696 117.144622 51.947772 
+C 114.752547 54.339847 113.408504 57.584653 113.408504 60.967559 
+C 113.408504 64.350465 114.752547 67.595271 117.144622 69.987346 
+C 119.536698 72.379422 122.781504 73.723465 126.164409 73.723465 
+z
+" clip-path="url(#p91bcc412f4)" style="fill: #dbe6f4; stroke: #000000; stroke-width: 0.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 138.920315 60.967559 
+Q 155.219528 60.967559 170.84792 60.967559 
+" clip-path="url(#p91bcc412f4)" style="fill: none; stroke: #000000; stroke-width: 0.6; stroke-linecap: round"/>
+    <path d="M 168.04792 59.567559 
+L 170.84792 60.967559 
+L 168.04792 62.367559 
+z
+" clip-path="url(#p91bcc412f4)" style="stroke: #000000; stroke-width: 0.6; stroke-linecap: round"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 175.770709 75.140787 
+L 212.621102 75.140787 
+Q 216.873071 75.140787 216.873071 70.888819 
+L 216.873071 51.046299 
+Q 216.873071 46.794331 212.621102 46.794331 
+L 175.770709 46.794331 
+Q 171.51874 46.794331 171.51874 51.046299 
+L 171.51874 70.888819 
+Q 171.51874 75.140787 175.770709 75.140787 
+z
+" clip-path="url(#p91bcc412f4)" style="fill: #dbe6f4; stroke: #000000; stroke-width: 0.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 216.873071 60.967559 
+Q 233.880945 60.967559 250.217999 60.967559 
+" clip-path="url(#p91bcc412f4)" style="fill: none; stroke: #000000; stroke-width: 0.6; stroke-linecap: round"/>
+    <path d="M 247.417999 59.567559 
+L 250.217999 60.967559 
+L 247.417999 62.367559 
+z
+" clip-path="url(#p91bcc412f4)" style="stroke: #000000; stroke-width: 0.6; stroke-linecap: round"/>
+   </g>
+   <g id="text_1">
+    <!-- $x_1$ -->
+    <g transform="translate(14.667874 25.954431)">
+     <text>
+      <tspan x="0" y="-0.015625" style="font-style: italic; font-size: 9px; font-family: 'Times New Roman'">x</tspan>
+      <tspan x="3.994629" y="2.214406" style="font-size: 6.3px; font-family: 'Times New Roman'">1</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_2">
+    <!-- $w_1$ -->
+    <g transform="translate(64.701496 31.334882)">
+     <text>
+      <tspan x="0" y="-0.015625" style="font-style: italic; font-size: 9px; font-family: 'Times New Roman'">w</tspan>
+      <tspan x="6.00293" y="2.214406" style="font-size: 6.3px; font-family: 'Times New Roman'">1</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_3">
+    <!-- $x_2$ -->
+    <g transform="translate(14.667874 54.300888)">
+     <text>
+      <tspan x="0" y="-0.015625" style="font-style: italic; font-size: 9px; font-family: 'Times New Roman'">x</tspan>
+      <tspan x="3.994629" y="2.214406" style="font-size: 6.3px; font-family: 'Times New Roman'">2</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_4">
+    <!-- $w_2$ -->
+    <g transform="translate(64.701496 48.909685)">
+     <text>
+      <tspan x="0" y="-0.015625" style="font-style: italic; font-size: 9px; font-family: 'Times New Roman'">w</tspan>
+      <tspan x="6.00293" y="2.214406" style="font-size: 6.3px; font-family: 'Times New Roman'">2</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_5">
+    <!-- $x_n$ -->
+    <g transform="translate(14.667874 99.565218)">
+     <text>
+      <tspan x="0" y="-0.015625" style="font-style: italic; font-size: 9px; font-family: 'Times New Roman'">x</tspan>
+      <tspan x="3.994629" y="2.214406" style="font-style: italic; font-size: 6.3px; font-family: 'Times New Roman'">n</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_6">
+    <!-- $w_n$ -->
+    <g transform="translate(64.701496 76.93937)">
+     <text>
+      <tspan x="0" y="-0.015625" style="font-style: italic; font-size: 9px; font-family: 'Times New Roman'">w</tspan>
+      <tspan x="6.00293" y="2.214406" style="font-style: italic; font-size: 6.3px; font-family: 'Times New Roman'">n</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_7">
+    <!-- $\vdots$ -->
+    <g transform="translate(16.107874 75.885574)">
+     <text>
+      <tspan x="0" y="-0.546875" style="font-size: 9px; font-family: 'STIXGeneral'">⋮</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_8">
+    <!-- $b$ -->
+    <g transform="translate(123.914409 29.11392)">
+     <text>
+      <tspan x="0" y="-0.75" style="font-style: italic; font-size: 9px; font-family: 'Times New Roman'">b</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_9">
+    <!-- $\Sigma$ -->
+    <g transform="translate(123.509409 63.129668)">
+     <text>
+      <tspan x="0" y="-0.046875" style="font-size: 9px; font-family: 'Times New Roman'">Σ</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_10">
+    <!-- $z$ -->
+    <g transform="translate(153.322795 54.790434)">
+     <text>
+      <tspan x="0" y="-0.125" style="font-style: italic; font-size: 9px; font-family: 'Times New Roman'">z</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_11">
+    <text style="font-size: 9px; font-family: 'Times New Roman'; text-anchor: middle" x="194.195906" y="63.129668" transform="rotate(-0 194.195906 63.129668)">act</text>
+   </g>
+   <g id="text_12">
+    <!-- $a$ -->
+    <g transform="translate(262.812047 63.129668)">
+     <text>
+      <tspan x="0" y="-0.015625" style="font-style: italic; font-size: 9px; font-family: 'Times New Roman'">a</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_13">
+    <!-- $z = \sum_{j=1}^{n} w_j x_j + b$ -->
+    <g transform="translate(102.224409 107.08689)">
+     <text>
+      <tspan x="0" y="-0.2125" style="font-style: italic; font-size: 9px; font-family: 'Times New Roman'">z</tspan>
+      <tspan x="21.451113" y="-0.2125" style="font-style: italic; font-size: 9px; font-family: 'Times New Roman'">w</tspan>
+      <tspan x="29.576057" y="-0.2125" style="font-style: italic; font-size: 9px; font-family: 'Times New Roman'">x</tspan>
+      <tspan x="43.368188" y="-0.2125" style="font-style: italic; font-size: 9px; font-family: 'Times New Roman'">b</tspan>
+      <tspan x="4.802344" y="-0.2125" style="font-size: 9px; font-family: 'Times New Roman'">=</tspan>
+      <tspan x="13.17793" y="-0.2125" style="font-size: 9px; font-family: 'Times New Roman'">∑</tspan>
+      <tspan x="36.992602" y="-0.2125" style="font-size: 9px; font-family: 'Times New Roman'">+</tspan>
+      <tspan x="11.17793" y="7.667187" style="font-style: italic; font-size: 6.3px; font-family: 'Times New Roman'">j</tspan>
+      <tspan x="15.17793" y="-8.210938" style="font-style: italic; font-size: 6.3px; font-family: 'Times New Roman'">n</tspan>
+      <tspan x="27.454043" y="2.017531" style="font-style: italic; font-size: 6.3px; font-family: 'Times New Roman'">j</tspan>
+      <tspan x="33.570686" y="2.017531" style="font-style: italic; font-size: 6.3px; font-family: 'Times New Roman'">j</tspan>
+      <tspan x="13.838203" y="7.667187" style="font-size: 6.3px; font-family: 'Times New Roman'">=</tspan>
+      <tspan x="18.301113" y="7.667187" style="font-size: 6.3px; font-family: 'Times New Roman'">1</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_14">
+    <!-- $a = \mathrm{act}(z)$ -->
+    <g transform="translate(200.763071 108.48189)">
+     <text>
+      <tspan x="0" y="-0.75" style="font-style: italic; font-size: 9px; font-family: 'Times New Roman'">a</tspan>
+      <tspan x="25.662305" y="-0.75" style="font-style: italic; font-size: 9px; font-family: 'Times New Roman'">z</tspan>
+      <tspan x="5.799902" y="-0.75" style="font-size: 9px; font-family: 'Times New Roman'">=</tspan>
+      <tspan x="12.175488" y="-0.75" style="font-size: 9px; font-family: 'Times New Roman'">a</tspan>
+      <tspan x="16.170117" y="-0.75" style="font-size: 9px; font-family: 'Times New Roman'">c</tspan>
+      <tspan x="20.164746" y="-0.75" style="font-size: 9px; font-family: 'Times New Roman'">t</tspan>
+      <tspan x="22.665234" y="-0.75" style="font-size: 9px; font-family: 'Times New Roman'">(</tspan>
+      <tspan x="29.164746" y="-0.75" style="font-size: 9px; font-family: 'Times New Roman'">)</tspan>
+     </text>
+    </g>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p91bcc412f4">
+   <rect x="1.44" y="1.44" width="283.464567" height="119.055118"/>
+  </clipPath>
+ </defs>
+</svg>

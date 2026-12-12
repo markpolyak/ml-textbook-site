@@ -1,0 +1,979 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="generator" content="pandoc">
+  <meta name="author" content="Поляк Марк Дмитриевич">
+  <meta name="description" content="Нейрон и многослойная сеть">
+  <title>Нейрон и многослойная сеть — Глубокое обучение: архитектуры
+нейронных сетей</title>
+  <script>
+    // тема до отрисовки страницы, чтобы не было вспышки светлого фона
+    try {
+      const t = localStorage.getItem("theme");
+      if (t) document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=PT+Serif:ital,wght@0,400;0,700;1,400;1,700&family=PT+Sans:wght@400;700&family=JetBrains+Mono:wght@400;700&display=swap">
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="pagefind/pagefind-ui.css">
+  <script defer=""
+  src="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.js"></script>
+  <script>document.addEventListener("DOMContentLoaded", function () {
+   var mathElements = document.getElementsByClassName("math");
+   var macros = [];
+   for (var i = 0; i < mathElements.length; i++) {
+    var texText = mathElements[i].firstChild;
+    if (mathElements[i].tagName == "SPAN") {
+     katex.render(texText.data, mathElements[i], {
+      displayMode: mathElements[i].classList.contains('display'),
+      throwOnError: false,
+      macros: macros,
+      fleqn: false
+     });
+  }}});
+  </script>
+  <link rel="stylesheet"
+  href="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.css" />
+</head>
+<body class="chapter">
+<header class="topbar">
+  <button class="icon-btn menu-btn" type="button" aria-label="Оглавление" aria-controls="sidebar" aria-expanded="false">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+  </button>
+  <a class="series-link" href="../index.html" title="Учебные пособия по
+машинному
+обучению">Все книги</a><span class="crumb-sep" aria-hidden="true">/</span>
+  <a class="book-title" href="index.html">Глубокое обучение: архитектуры
+нейронных сетей</a>
+  <div class="topbar-actions">
+    <button class="icon-btn search-btn" type="button" aria-label="Поиск по книге">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+    </button>
+    <a class="pdf-link" href="book3.pdf" download>PDF</a>
+    <button class="icon-btn theme-btn" type="button" aria-label="Сменить тему">
+      <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    </button>
+  </div>
+</header>
+<div class="search-panel" hidden><div id="search"></div></div>
+<div class="layout">
+<aside id="sidebar" class="sidebar">
+<a class="side-series" href="../index.html">← Все книги</a>
+<a class="side-home" href="index.html">Содержание</a>
+<ol>
+<li class="current"><a href="ch01.html"><span class="num">1</span><span>Нейрон и многослойная сеть</span></a>
+<ol>
+<li><a href="ch01.html#ot-logisticheskoy-regressii-k-neyronu"><span class="num">1.1</span><span>От логистической регрессии к нейрону</span></a></li>
+<li><a href="ch01.html#chego-ne-mozhet-odin-neyron"><span class="num">1.2</span><span>Чего не может один нейрон</span></a></li>
+<li><a href="ch01.html#mnogosloynaya-set"><span class="num">1.3</span><span>Многослойная сеть</span></a></li>
+<li><a href="ch01.html#funktsii-aktivatsii"><span class="num">1.4</span><span>Функции активации</span></a></li>
+<li><a href="ch01.html#vykhodnoy-sloy-i-funktsiya-poter"><span class="num">1.5</span><span>Выходной слой и функция потерь</span></a></li>
+<li><a href="ch01.html#primer-rukopisnye-tsifry"><span class="num">1.6</span><span>Пример: рукописные цифры</span></a></li>
+<li><a href="ch01.html#universalnaya-approksimatsiya"><span class="num">1.7</span><span>Универсальная аппроксимация</span></a></li>
+<li><a href="ch01.html#voprosy-dlya-samokontrolya"><span>Вопросы для самоконтроля</span></a></li>
+<li><a href="ch01.html#zadachi"><span>Задачи</span></a></li>
+</ol>
+</li>
+<li><a href="references.html"><span>Список литературы</span></a>
+</li>
+</ol>
+<ol class="side-extra">
+<li><a href="cite.html"><span>Как цитировать</span></a></li>
+<li><a href="errata.html"><span>Опечатки</span></a></li>
+</ol>
+</aside>
+<main class="content">
+<article data-pagefind-body>
+<h1 data-number="1" id="ch01"><span
+class="header-section-number">1</span> Нейрон и многослойная сеть</h1>
+<!-- Источник: лекция 1 курса ИТМО «Архитектура нейросетевых технологий» (lecture_01_text.md, слайды 5–9, 12, 13: нейрон, перцептрон, функции активации, MLP, пример прямого прохода 2–2–1 с ответом 0,613 — в книге задача 1, XOR). Обозначения — analysis/notation.md, раздел «Книга 3». Числа примера с цифрами — ноутбук ml-textbook-code/book3/ch01_mlp.ipynb; рисунки — book3/figures/*.py. -->
+<p>Логистическая регрессия из гл. 7 книги 1 разделяет классы
+гиперплоскостью в пространстве признаков. Если добавить к признакам их
+степени, попарные произведения или другие преобразования, граница между
+классами в пространстве исходных признаков может оказаться сложнее
+гиперплоскости. Например, с квадратами двух признаков она может быть
+окружностью, а при большем числе признаков — сферой или гиперсферой.
+Подходящие преобразования признаков подбирают вручную, а если найти их
+не удалось, модель будет ошибаться, и увеличение объёма выборки
+исправить такие ошибки не сможет. Нейронная сеть строит новые признаки
+сама. Она состоит из простых элементов, <em>нейронов</em>, каждый из
+которых устроен почти как логистическая регрессия; нейроны собраны в
+слои, и выходы одного слоя служат признаками для следующего. В этой
+главе описано, как такая сеть вычисляет прогноз и почему слоёв должно
+быть больше одного.</p>
+<h2 data-number="1.1" id="ot-logisticheskoy-regressii-k-neyronu"><span
+class="header-section-number">1.1</span> От логистической регрессии к
+нейрону</h2>
+<p>Напомним, как логистическая регрессия вычисляет вероятность класса.
+Объект <span class="math inline">x</span> описан признаками <span
+class="math inline">x_1, \ldots, x_n</span>, вектор признаков — <span
+class="math inline">\mathbf{x}</span>. Модель вычисляет разделяющую
+функцию <span class="math inline">h = \theta_0 + \sum_{j=1}^{n} \theta_j
+x_j</span> и переводит её в вероятность сигмоидой: <span
+class="math inline">\hat p = \sigma(h)</span>.</p>
+<p><em>Нейрон</em> вычисляет то же самое (рис. <a
+href="#fig:neuron">1.1</a>), но вместо сигмоиды в нём может стоять
+другая нелинейная функция, а входами служат не только признаки объекта,
+но и выходы других нейронов. Он умножает входы на <em>веса</em> <span
+class="math inline">w_1, \ldots, w_n</span>, складывает произведения и
+прибавляет <em>смещение</em> <span class="math inline">b</span>
+(bias):</p>
+<div class="equation">
+<p><span class="math display">z = \sum_{j=1}^{n} w_j x_j + b = \langle
+\mathbf{w}, \mathbf{x} \rangle + b.</span></p>
+</div>
+<div class="continuation">
+<p>Затем к <span class="math inline">z</span> применяется нелинейная
+<em>функция активации</em>, и получается выход нейрона <span
+class="math inline">a = \operatorname{act}(z)</span>. Веса и смещение —
+параметры нейрона, их подбирают по обучающей выборке. Смещение <span
+class="math inline">b</span> — то же, что свободный член <span
+class="math inline">\theta_0</span>, а <span
+class="math inline">z</span> — то же, что разделяющая функция <span
+class="math inline">h</span>. Логистическая регрессия — это один нейрон
+с сигмоидой в качестве функции активации.</p>
+</div>
+<figure id="fig:neuron">
+<img src="fig/neuron.svg" style="width: 88%"
+alt="Рис. 1.1. Нейрон: взвешенная сумма входов x_1, \ldots, x_n со смещением b и функция активации" />
+<figcaption aria-hidden="true">Рис. 1.1. Нейрон: взвешенная сумма входов
+<span class="math inline">x_1, \ldots, x_n</span> со смещением <span
+class="math inline">b</span> и функция активации</figcaption>
+</figure>
+<p>Название пришло из биологии. В 1943 г. У. Маккаллок и У. Питтс
+описали упрощённую модель нервной клетки [1]. Клетка получает сигналы от
+других клеток, и если их суммарное действие превышает порог, сама
+посылает сигнал следующим клеткам; говорят, что клетка
+<em>активируется</em>. В модели Маккаллока и Питтса это записано
+пороговой функцией активации:</p>
+<div class="equation">
+<p><span class="math display">\operatorname{act}(z) = \begin{cases} 1,
+&amp; z \ge 0, \\ 0, &amp; z &lt; 0. \end{cases}</span></p>
+</div>
+<div class="continuation">
+<p>Выход 1 означает, что нейрон активирован и передаёт сигнал дальше,
+выход 0 — что не передаёт. У других функций активации выход принимает и
+промежуточные значения: чем он больше, тем сильнее сигнал, который
+нейрон передаёт следующим нейронам. Ф. Розенблатт в 1958 г. предложил
+правило, по которому для такого нейрона можно подобрать веса по
+обучающим примерам, и назвал модель <em>перцептроном</em> [2].</p>
+</div>
+<p>Современные сети устроены гораздо проще мозга, но некоторые идеи
+взяты из биологии. Так, зрительная кора головного мозга обрабатывает
+поступающее с сетчатки глаза изображение последовательно: первые её
+области реагируют на края и штрихи, следующие — на всё более сложные
+фигуры. По тому же принципу устроены сети для распознавания изображений:
+каждый следующий слой находит более сложные признаки, чем находил
+предыдущий.</p>
+<p>Нейрон с пороговой функцией активации или с сигмоидой и порогом 0,5
+относит объект к классу 1, если <span class="math inline">z &gt;
+0</span>, и к классу 0, если <span class="math inline">z &lt; 0</span>.
+Граница между классами — множество точек, где <span
+class="math inline">z = 0</span>, то есть гиперплоскость <span
+class="math inline">\langle \mathbf{w}, \mathbf{x} \rangle + b =
+0</span>: при двух признаках прямая, при трёх плоскость. Поэтому один
+нейрон, как и логистическая регрессия, разделяет только такие классы,
+которые можно отделить гиперплоскостью в пространстве его входов.</p>
+<h2 data-number="1.2" id="chego-ne-mozhet-odin-neyron"><span
+class="header-section-number">1.2</span> Чего не может один нейрон</h2>
+<p>Классический пример классов, которые в исходных признаках
+гиперплоскостью не разделить, — функция «исключающее ИЛИ» (XOR) двух
+двоичных признаков: она равна 1, если один из признаков равен 1, а
+другой 0. Объектов четыре: <span class="math inline">(0;\, 0)</span> и
+<span class="math inline">(1;\, 1)</span> из класса 0, <span
+class="math inline">(0;\, 1)</span> и <span class="math inline">(1;\,
+0)</span> из класса 1 (рис. <a href="#fig:xor">1.2</a>, а). Покажем, что
+никакая прямая <span class="math inline">w_1 x_1 + w_2 x_2 + b =
+0</span> их не разделяет. Предположим противное: на объектах класса 1
+взвешенная сумма <span class="math inline">z = w_1 x_1 + w_2 x_2 +
+b</span> положительна, а на объектах класса 0 отрицательна. Подставим в
+<span class="math inline">z</span> координаты четырёх объектов:</p>
+<div class="equation">
+<p><span class="math display">\begin{aligned}
+&amp;z(0;\, 0) = b &lt; 0, &amp; \qquad &amp;z(1;\, 1) = w_1 + w_2 + b
+&lt; 0, \\
+&amp;z(0;\, 1) = w_2 + b &gt; 0, &amp; \qquad &amp;z(1;\, 0) = w_1 + b
+&gt; 0.
+\end{aligned}</span></p>
+</div>
+<div class="continuation">
+<p>Сложим два последних неравенства: <span class="math inline">w_1 + w_2
++ 2b &gt; 0</span>. Сложим два первых: <span class="math inline">w_1 +
+w_2 + 2b &lt; 0</span>. Получилось противоречие, значит, таких <span
+class="math inline">w_1</span>, <span class="math inline">w_2</span>,
+<span class="math inline">b</span> нет. Если поменять классы местами,
+меняются знаки всех неравенств, и противоречие остаётся. М. Минский и С.
+Пейперт в 1969 г. подробно разобрали, каких функций перцептрон вычислить
+не может [3]; среди них функция чётности, частный случай которой —
+XOR.</p>
+</div>
+<p>Добавим перед этим нейроном ещё два. У обоих веса признаков равны 1,
+а смещения равны 0 и <span class="math inline">-1</span>, то есть они
+вычисляют</p>
+<div class="equation">
+<p><span class="math display">z_1 = x_1 + x_2, \qquad z_2 = x_1 + x_2 -
+1</span></p>
+</div>
+<div class="continuation">
+<p>и применяют функцию активации <span
+class="math inline">\mathrm{ReLU}(z) = \max(0, z)</span>: отрицательные
+значения она заменяет нулём, а неотрицательные оставляет как есть.
+Выходы этих нейронов <span class="math inline">a_1 =
+\mathrm{ReLU}(z_1)</span> и <span class="math inline">a_2 =
+\mathrm{ReLU}(z_2)</span> — новые признаки объекта. Значения <span
+class="math inline">z_1</span>, <span class="math inline">z_2</span>,
+<span class="math inline">a_1</span> и <span
+class="math inline">a_2</span> для четырёх объектов приведены в табл. <a
+href="ch01.html#tbl:xor">1.1</a>.</p>
+</div>
+<table id="tbl:xor">
+<caption>Таблица 1.1. Новые признаки объектов задачи XOR и значение
+выходного нейрона <span class="math inline">z = a_1 - 2a_2 -
+0{,}5</span></caption>
+<thead>
+<tr>
+<th style="text-align: center;"><span
+class="math inline">x_1</span></th>
+<th style="text-align: center;"><span
+class="math inline">x_2</span></th>
+<th style="text-align: center;">класс</th>
+<th style="text-align: center;"><span
+class="math inline">z_1</span></th>
+<th style="text-align: center;"><span
+class="math inline">z_2</span></th>
+<th style="text-align: center;"><span
+class="math inline">a_1</span></th>
+<th style="text-align: center;"><span
+class="math inline">a_2</span></th>
+<th style="text-align: center;"><span class="math inline">z</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;"><span class="math inline">-1</span></td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;"><span
+class="math inline">-0{,}5</span></td>
+</tr>
+<tr>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;"><span
+class="math inline">0{,}5</span></td>
+</tr>
+<tr>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;"><span
+class="math inline">0{,}5</span></td>
+</tr>
+<tr>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;"><span
+class="math inline">-0{,}5</span></td>
+</tr>
+</tbody>
+</table>
+<p>В новых признаках объекты класса 1 совпали в точке <span
+class="math inline">(1;\, 0)</span>, а объекты класса 0 оказались в
+точках <span class="math inline">(0;\, 0)</span> и <span
+class="math inline">(2;\, 1)</span> (рис. <a href="#fig:xor">1.2</a>,
+б). Теперь классы разделяет прямая <span class="math inline">a_1 - 2a_2
+= 0{,}5</span>, и с этим справится один нейрон: значение <span
+class="math inline">z = a_1 - 2a_2 - 0{,}5</span> положительно на
+объектах класса 1 и отрицательно на объектах класса 0 (последний столбец
+табл. <a href="ch01.html#tbl:xor">1.1</a>).</p>
+<figure id="fig:xor">
+<img src="fig/xor.svg" style="width: 98%"
+alt="Рис. 1.2. Задача XOR: а — объекты в исходных признаках и прямые z_1 = 0, z_2 = 0 двух нейронов; б — те же объекты в признаках a_1, a_2, где классы разделяет прямая" />
+<figcaption aria-hidden="true">Рис. 1.2. Задача XOR: а — объекты в
+исходных признаках и прямые <span class="math inline">z_1 = 0</span>,
+<span class="math inline">z_2 = 0</span> двух нейронов; б — те же
+объекты в признаках <span class="math inline">a_1</span>, <span
+class="math inline">a_2</span>, где классы разделяет прямая</figcaption>
+</figure>
+<p>Получилась сеть из трёх нейронов в два слоя. Первые два нейрона не
+решают задачу сами, а строят признаки, в которых классы разделимы
+прямой; выходной нейрон эту прямую проводит. Веса здесь подобраны
+вручную, а при обучении сеть находит их сама. В этом основная идея
+нейронных сетей: слои преобразуют признаки так, чтобы последнему слою
+оставалась простая, линейная задача.</p>
+<h2 data-number="1.3" id="mnogosloynaya-set"><span
+class="header-section-number">1.3</span> Многослойная сеть</h2>
+<p><em>Многослойная сеть</em>, или <em>многослойный перцептрон</em>
+(multilayer perceptron, MLP), состоит из слоёв нейронов, пронумерованных
+<span class="math inline">l = 1, \ldots, L</span>. Входы нейронов слоя
+<span class="math inline">l</span> являются выходами всех нейронов слоя
+<span class="math inline">l - 1</span>, а входы первого слоя — признаки
+объекта. Слои с номерами <span class="math inline">1, \ldots, L -
+1</span> называют <em>скрытыми</em>: их выходы не видны снаружи сети, в
+отличие от выхода последнего, <em>выходного</em> слоя <span
+class="math inline">L</span>. Признаки иногда называют входным слоем, но
+параметров у него нет, и в числе слоёв <span
+class="math inline">L</span> он не учитывается. Архитектура нейросети
+описывается количеством нейронов в каждом из слоёв, начиная с числа
+признаков: сеть из примера с XOR — это сеть 2–2–1, т.е. входной слой с
+двумя признаками, скрытый слой с двумя нейронами, выходной слой с одним
+нейроном.</p>
+<p>Пусть в слое <span class="math inline">l</span> есть <span
+class="math inline">n_l</span> нейронов, <span class="math inline">n_0 =
+n</span> — число признаков. Веса нейронов слоя удобно собрать в матрицу
+<span class="math inline">\mathbf{W}^{(l)}</span> размера <span
+class="math inline">n_l \times n_{l-1}</span>: в строке <span
+class="math inline">i</span> стоят веса нейрона <span
+class="math inline">i</span>, а элемент <span
+class="math inline">w^{(l)}_{ij}</span> — вес, с которым в его
+взвешенную сумму входит выход нейрона <span class="math inline">j</span>
+предыдущего слоя. Смещения слоя образуют вектор <span
+class="math inline">\mathbf{b}^{(l)}</span> длины <span
+class="math inline">n_l</span>. Обозначим выходы слоя <span
+class="math inline">l</span> вектором <span
+class="math inline">\mathbf{a}^{(l)}</span>, а входы первого слоя —
+<span class="math inline">\mathbf{a}^{(0)} = \mathbf{x}</span>. Тогда
+<em>прямой проход</em> (forward pass) — вычисление прогноза слой за
+слоем — записывается так:</p>
+<div id="eq:forward" class="equation">
+<p><span class="math display">\mathbf{z}^{(l)} = \mathbf{W}^{(l)}
+\mathbf{a}^{(l-1)} + \mathbf{b}^{(l)}, \qquad \mathbf{a}^{(l)} =
+\operatorname{act}\bigl(\mathbf{z}^{(l)}\bigr), \qquad l = 1, \ldots,
+L.\tag{1.1}</span></p>
+</div>
+<div class="continuation">
+<p>Функция активации применяется к каждой компоненте вектора отдельно.
+Компонента <span class="math inline">i</span> вектора <span
+class="math inline">\mathbf{z}^{(l)}</span> — взвешенная сумма нейрона
+<span class="math inline">i</span>, как в разд. 1.1. Прогноз сети —
+выход последнего слоя <span class="math inline">\mathbf{a}^{(L)}</span>.
+Все веса и смещения вместе — параметры сети; их набор обозначим <span
+class="math inline">\boldsymbol{\theta}</span>.</p>
+</div>
+<p>В сети из примера с XOR (рис. <a href="#fig:mlp-221">1.3</a>)</p>
+<div class="equation">
+<p><span class="math display">\begin{aligned}
+&amp;\mathbf{W}^{(1)} = \begin{pmatrix} 1 &amp; 1 \\ 1 &amp; 1
+\end{pmatrix}, \quad \mathbf{b}^{(1)} = \begin{pmatrix} 0 \\ -1
+\end{pmatrix}, \quad \mathbf{W}^{(2)} = \begin{pmatrix} 1 &amp; -2
+\end{pmatrix}, \quad \mathbf{b}^{(2)} = \begin{pmatrix} -0{,}5
+\end{pmatrix}, \\[4pt]
+&amp;\boldsymbol{\theta} = \bigl\{\mathbf{W}^{(1)}, \mathbf{b}^{(1)},
+\mathbf{W}^{(2)}, \mathbf{b}^{(2)}\bigr\}.
+\end{aligned}</span></p>
+</div>
+<div class="continuation">
+<p>Например, для объекта <span class="math inline">\mathbf{x} = (0;\,
+1)</span> прямой проход по формуле <a
+href="ch01.html#eq:forward">(1.1)</a> даёт</p>
+</div>
+<div class="equation">
+<p><span class="math display">\mathbf{z}^{(1)} = \mathbf{W}^{(1)}
+\mathbf{x} + \mathbf{b}^{(1)} = \begin{pmatrix} 1 \\ 0 \end{pmatrix},
+\quad \mathbf{a}^{(1)} = \begin{pmatrix} 1 \\ 0 \end{pmatrix}, \quad
+z^{(2)} = 1 \cdot 1 - 2 \cdot 0 - 0{,}5 = 0{,}5 &gt; 0,</span></p>
+</div>
+<div class="continuation">
+<p>и объект относится к классу 1, как во второй строке табл. <a
+href="ch01.html#tbl:xor">1.1</a>. Если изменить любой вес, изменится и
+прогноз; на этапе обучения веса подбираются так, чтобы прогнозы на
+обучающей выборке были близки к ответам.</p>
+</div>
+<figure id="fig:mlp-221">
+<img src="fig/mlp_221.svg" style="width: 91%"
+alt="Рис. 1.3. Сеть 2–2–1 из примера с XOR: веса на связях, смещения у нейронов" />
+<figcaption aria-hidden="true">Рис. 1.3. Сеть 2–2–1 из примера с XOR:
+веса на связях, смещения у нейронов</figcaption>
+</figure>
+<p><strong>Вся выборка сразу.</strong> Прогнозы для многих объектов
+вычисляют одной матричной операцией. Запишем объекты по строкам, как в
+матрице объекты–признаки <span class="math inline">\mathbf{F}</span>:
+<span class="math inline">\mathbf{A}^{(0)}</span> — матрица <span
+class="math inline">\ell \times n</span> из векторов признаков, <span
+class="math inline">\mathbf{A}^{(l)}</span> — матрица <span
+class="math inline">\ell \times n_l</span> выходов слоя <span
+class="math inline">l</span>. Тогда</p>
+<div class="equation">
+<p><span class="math display">\mathbf{A}^{(l)} =
+\operatorname{act}\bigl(\mathbf{A}^{(l-1)} \mathbf{W}^{(l)\mathrm{T}} +
+\mathbf{1}\, \mathbf{b}^{(l)\mathrm{T}}\bigr),</span></p>
+</div>
+<div class="continuation">
+<p>где <span class="math inline">\mathbf{1}</span> — столбец из <span
+class="math inline">\ell</span> единиц: произведение <span
+class="math inline">\mathbf{1}\, \mathbf{b}^{(l)\mathrm{T}}</span>
+прибавляет вектор смещений к каждой строке. Строка <span
+class="math inline">i</span> матрицы <span
+class="math inline">\mathbf{A}^{(l)}</span> — выходы слоя для объекта
+<span class="math inline">i</span>, вычисленные по формуле <a
+href="ch01.html#eq:forward">(1.1)</a>. Так полносвязный слой вычисляют
+библиотеки глубокого обучения: матричные операции быстро выполняются на
+графических процессорах.</p>
+</div>
+<p><strong>Число параметров.</strong> У слоя <span
+class="math inline">l</span> есть <span class="math inline">n_l
+n_{l-1}</span> весов и <span class="math inline">n_l</span> смещений. У
+сети 784–128–10 (784 признака, 128 нейронов в скрытом слое, 10 классов)
+параметров <span class="math inline">784 \cdot 128 + 128 + 128 \cdot 10
++ 10 = 101\,770</span>. У логистической регрессии для тех же 784
+признаков и 10 классов их <span class="math inline">785 \cdot 10 =
+7850</span>.</p>
+<h2 data-number="1.4" id="funktsii-aktivatsii"><span
+class="header-section-number">1.4</span> Функции активации</h2>
+<p><strong>Зачем нужна нелинейность.</strong> Пусть функция активации
+скрытого слоя тождественная, <span
+class="math inline">\operatorname{act}(z) = z</span>. Тогда выход сети
+из двух слоёв</p>
+<div class="equation">
+<p><span class="math display">\mathbf{W}^{(2)} \bigl(\mathbf{W}^{(1)}
+\mathbf{x} + \mathbf{b}^{(1)}\bigr) + \mathbf{b}^{(2)} =
+\bigl(\mathbf{W}^{(2)} \mathbf{W}^{(1)}\bigr) \mathbf{x} +
+\bigl(\mathbf{W}^{(2)} \mathbf{b}^{(1)} +
+\mathbf{b}^{(2)}\bigr)</span></p>
+</div>
+<div class="continuation">
+<p>— снова линейная функция <span class="math inline">\mathbf{x}</span>
+с матрицей весов <span class="math inline">\mathbf{W}^{(2)}
+\mathbf{W}^{(1)}</span>. Сколько бы линейных слоёв ни было, сеть
+равносильна одному слою и, например, задачу XOR не решит. Новые
+признаки, при использовании которых классы могут оказаться разделимыми,
+появляются только благодаря нелинейной функции активации. В примере с
+XOR без ReLU объекты имели бы признаки <span class="math inline">(z_1;\,
+z_2)</span>, то есть точки <span class="math inline">(0;\, -1)</span>,
+<span class="math inline">(1;\, 0)</span>, <span
+class="math inline">(1;\, 0)</span>, <span class="math inline">(2;\,
+1)</span> (табл. <a href="ch01.html#tbl:xor">1.1</a>). Они лежат на
+одной прямой <span class="math inline">z_2 = z_1 - 1</span>, и класс 1
+оказывается между двумя точками класса 0, так что прямой классы не
+разделить. ReLU заменила <span class="math inline">-1</span> нулём,
+точка <span class="math inline">(0;\, -1)</span> перешла в <span
+class="math inline">(0;\, 0)</span> и сошла с этой прямой.</p>
+</div>
+<p>Основные функции активации и их производные показаны на рис. <a
+href="#fig:activations">1.4</a>. Производные понадобятся при обучении:
+градиентный спуск использует градиент <span
+class="math inline">Q</span>, а градиент по весам скрытого слоя содержит
+производные функций активации этого и всех последующих слоёв.</p>
+<ul>
+<li><em>Пороговая функция</em> из разд. 1.1 (рис. <a
+href="#fig:activations">1.4</a>, а) для градиентного спуска не годится.
+Её производная равна нулю везде, кроме точки <span class="math inline">z
+= 0</span>, где производной нет. Малое изменение весов не меняет выхода
+нейрона, и градиент не показывает, в какую сторону менять веса. Поэтому
+пороговую функцию заменили гладкой сигмоидой.</li>
+<li><em>Сигмоида</em> <span class="math inline">\sigma(z) = 1/(1 +
+e^{-z})</span> (рис. <a href="#fig:activations">1.4</a>, б) переводит
+любое число в интервал <span class="math inline">(0, 1)</span>, и её
+значение можно интерпретировать как вероятность. Её производная <span
+class="math inline">\sigma&#39;(z) = \sigma(z)\bigl(1 -
+\sigma(z)\bigr)</span> (рис. <a href="#fig:activations">1.4</a>, ж) не
+больше 0,25 и быстро убывает при удалении от нуля: <span
+class="math inline">\sigma&#39;(5) \approx 0{,}0066</span>. При больших
+<span class="math inline">|z|</span> функция почти постоянна, и говорят,
+что нейрон <em>насыщен</em>.</li>
+<li><em>Гиперболический тангенс</em> <span class="math inline">\tanh z =
+(e^{z} - e^{-z})/(e^{z} + e^{-z}) = 2\sigma(2z) - 1</span> (рис. <a
+href="#fig:activations">1.4</a>, в) — сигмоида, сжатая вдвое по
+горизонтали и растянутая по вертикали в интервал <span
+class="math inline">(-1, 1)</span>. Его значения симметричны
+относительно нуля, поэтому выходы нейронов в среднем близки к нулю, а не
+к 0,5, как у сигмоиды, и обучение часто идёт быстрее. Производная <span
+class="math inline">\tanh&#39; z = 1 - \tanh^2 z</span> (рис. <a
+href="#fig:activations">1.4</a>, ж) в нуле равна 1, но при больших <span
+class="math inline">|z|</span> гиперболический тангенс насыщается даже
+быстрее сигмоиды: <span class="math inline">\tanh&#39; 5 \approx
+0{,}00018</span>.</li>
+<li><em>ReLU</em> (rectified linear unit) <span
+class="math inline">\mathrm{ReLU}(z) = \max(0, z)</span> (рис. <a
+href="#fig:activations">1.4</a>, г) вычисляется одним сравнением двух
+чисел. Её график состоит из двух лучей, но, как показал пример с XOR,
+излома в нуле достаточно, чтобы скрытый слой строил новые признаки. Её
+производная (рис. <a href="#fig:activations">1.4</a>, ж, з) равна 1 при
+<span class="math inline">z &gt; 0</span> и 0 при <span
+class="math inline">z &lt; 0</span>; в нуле производной нет, и при
+вычислениях её принимают равной 0. При положительных <span
+class="math inline">z</span> ReLU не насыщается: её производная равна 1.
+На каждом объекте часть нейронов с ReLU выдаёт нуль и в прогнозе не
+участвует, как второй скрытый нейрон сети XOR на объекте <span
+class="math inline">(0;\, 1)</span>. Это основная функция активации
+скрытых слоёв глубоких сетей.</li>
+<li><em>Leaky ReLU</em> <span class="math inline">\max(\alpha z,
+z)</span> (рис. <a href="#fig:activations">1.4</a>, д) с небольшим <span
+class="math inline">\alpha &gt; 0</span>, обычно <span
+class="math inline">\alpha = 0{,}01</span>, при <span
+class="math inline">z &lt; 0</span> имеет производную <span
+class="math inline">\alpha</span>, а не 0 (рис. <a
+href="#fig:activations">1.4</a>, з). Нейрон с ReLU, у которого <span
+class="math inline">z &lt; 0</span> на всех объектах выборки, всегда
+выдаёт нуль, градиент по его весам равен нулю, и при обучении его веса
+не меняются — говорят, что нейрон <em>умер</em> (dying ReLU). Так
+случается при неудачных начальных весах или слишком большом шаге
+градиентного спуска. Leaky ReLU решает эту проблему, позволяя нейрону
+получать обучающий сигнал для изменения весов, даже когда <span
+class="math inline">z &lt; 0</span>. В варианте PReLU коэффициент <span
+class="math inline">\alpha</span> не задают заранее, а подбирают при
+обучении вместе с весами.</li>
+</ul>
+<p><strong>Исчезающий градиент.</strong> При вычислении градиента по
+весам первого слоя производные функций активации всех слоёв сети
+перемножаются. У сигмоиды каждая такая производная не больше 0,25, и в
+сети из 10 слоёв с сигмоидой их произведение не больше <span
+class="math inline">0{,}25^{10} \approx 10^{-6}</span>. Веса первых
+слоёв почти не меняются, и сеть обучается очень медленно. Это явление
+называют <em>исчезающим градиентом</em> (vanishing gradient). У ReLU
+производная равна 1 для всех нейронов, выход которых не равен нулю, и
+через них градиент проходит без затухания. Переход на ReLU — одна из
+причин, по которым стало возможно обучать глубокие сети из десятков
+слоёв.</p>
+<figure id="fig:activations">
+<img src="fig/activations.svg" style="width: 98%"
+alt="Рис. 1.4. Функции активации (а–е) и их производные (ж, з); у Leaky ReLU для наглядности \alpha = 0{,}1" />
+<figcaption aria-hidden="true">Рис. 1.4. Функции активации (а–е) и их
+производные (ж, з); у Leaky ReLU для наглядности <span
+class="math inline">\alpha = 0{,}1</span></figcaption>
+</figure>
+<h2 data-number="1.5" id="vykhodnoy-sloy-i-funktsiya-poter"><span
+class="header-section-number">1.5</span> Выходной слой и функция
+потерь</h2>
+<p>Функция активации выходного слоя, в отличие от скрытых, определяет, в
+каком виде сеть выдаёт результат, поэтому её вместе с функцией потерь
+выбирают в зависимости от задачи.</p>
+<ul>
+<li><em>Регрессия.</em> Один выходной нейрон с тождественной активацией,
+<span class="math inline">\hat y = z^{(L)}</span>, и квадратичная
+функция потерь <span class="math inline">\mathcal{L} = (\hat y -
+y)^2</span>. Сеть со скрытыми слоями — это линейная регрессия по
+признакам, которые построили скрытые слои.</li>
+<li><em>Два класса.</em> Один выходной нейрон с сигмоидой, <span
+class="math inline">\hat p = \sigma\bigl(z^{(L)}\bigr)</span>, и
+бинарная кросс-энтропия <span class="math inline">\mathcal{L} = -\tilde
+y \ln \hat p - (1 - \tilde y) \ln (1 - \hat p)</span>, <span
+class="math inline">\tilde y \in \{0, 1\}</span>. Это логистическая
+регрессия по признакам <span
+class="math inline">\mathbf{a}^{(L-1)}</span>.</li>
+<li><p><em><span class="math inline">K</span> классов.</em> <span
+class="math inline">K</span> выходных нейронов, их взвешенные суммы
+<span class="math inline">z^{(L)}_1, \ldots, z^{(L)}_K</span>
+переводятся в вероятности функцией softmax (рис. <a
+href="#fig:activations">1.4</a>, е)</p>
+<div class="equation">
+<p><span class="math display">\hat p_k =
+\frac{e^{z^{(L)}_k}}{\sum\limits_{c=1}^{K} e^{z^{(L)}_c}}, \quad k = 1,
+\ldots, K,</span></p>
+</div>
+<div class="continuation">
+<p>а потеря на объекте класса <span class="math inline">y</span> —
+многоклассовая кросс-энтропия <span class="math inline">\mathcal{L} =
+-\ln \hat p_y</span>. Взвешенная сумма нейрона <span
+class="math inline">k</span> играет роль разделяющей функции <span
+class="math inline">h_k</span> многоклассовой логистической
+регрессии.</p>
+</div></li>
+</ul>
+<p>Обучение сети — минимизация эмпирического риска</p>
+<div class="equation">
+<p><span class="math display">Q(\boldsymbol{\theta}) = \frac{1}{\ell}
+\sum_{i=1}^{\ell} \mathcal{L}\bigl(\boldsymbol{\theta},
+x_i\bigr)</span></p>
+</div>
+<div class="continuation">
+<p>по всем весам и смещениям. У логистической регрессии функция <span
+class="math inline">Q</span> выпуклая, и локальных минимумов, отличных
+от наименьшего значения, у неё нет. У сети со скрытыми слоями это не
+так. Например, если поменять местами два нейрона скрытого слоя вместе с
+их весами, прогнозы не изменятся, а параметры <span
+class="math inline">\boldsymbol{\theta}</span> станут другими. Поэтому у
+каждой точки минимума <span class="math inline">Q</span> есть
+точки-двойники с тем же значением, и, кроме того, у <span
+class="math inline">Q</span> бывают локальные минимумы. Минимизируют
+<span class="math inline">Q</span> мини-пакетным градиентным спуском.
+Результат обучения зависит от <em>инициализации</em> — начальных
+значений весов: спуск, начатый из разных точек, приходит в разные
+минимумы. Веса инициализируют случайными числами. Если бы нейроны слоя
+начинали обучение с одних и тех же весов, градиенты по их весам
+совпадали бы, и нейроны так и остались бы копиями друг друга.</p>
+</div>
+<h2 data-number="1.6" id="primer-rukopisnye-tsifry"><span
+class="header-section-number">1.6</span> Пример: рукописные цифры</h2>
+<p>Сравним нейронную сеть с логистической регрессией на задаче
+распознавания рукописных цифр. Набор MNIST содержит 70 000 изображений
+размером <span class="math inline">28 \times 28</span> пикселей (рис. <a
+href="#fig:digits">1.5</a>); яркость каждого пикселя — целое число от 0
+до 255. Пиксели — признаки, <span class="math inline">n = 784</span>,
+классов <span class="math inline">K = 10</span>. Первые 60 000
+изображений составляют обучающую выборку, остальные 10 000 — тестовую;
+так набор разделили его авторы. Обучим сеть 784–128–10 с ReLU в скрытом
+слое (листинг 1.1). Перед обучением признаки стандартизуют, как перед
+любым градиентным спуском.</p>
+<figure id="fig:digits">
+<img src="fig/digits.svg" style="width: 98%"
+alt="Рис. 1.5. Изображения 28 \times 28 из набора MNIST, по одному для каждой цифры" />
+<figcaption aria-hidden="true">Рис. 1.5. Изображения <span
+class="math inline">28 \times 28</span> из набора MNIST, по одному для
+каждой цифры</figcaption>
+</figure>
+<div data-custom-style="Listing Caption">
+<p><em>Листинг 1.1. Сеть 784–128–10 для распознавания цифр</em></p>
+</div>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.datasets <span class="im">import</span> fetch_openml</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.neural_network <span class="im">import</span> MLPClassifier</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.pipeline <span class="im">import</span> make_pipeline</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.preprocessing <span class="im">import</span> StandardScaler</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>X, y <span class="op">=</span> fetch_openml(<span class="st">&quot;mnist_784&quot;</span>, version<span class="op">=</span><span class="dv">1</span>, return_X_y<span class="op">=</span><span class="va">True</span>,</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>                    as_frame<span class="op">=</span><span class="va">False</span>)        <span class="co"># 70000 × 784</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>X_train, X_test <span class="op">=</span> X[:<span class="dv">60000</span>], X[<span class="dv">60000</span>:]</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>y_train, y_test <span class="op">=</span> y[:<span class="dv">60000</span>], y[<span class="dv">60000</span>:]</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>model <span class="op">=</span> make_pipeline(</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>    StandardScaler(),</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>    MLPClassifier(hidden_layer_sizes<span class="op">=</span>(<span class="dv">128</span>,),</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>                  random_state<span class="op">=</span><span class="dv">0</span>))         <span class="co"># инициализация</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>model.fit(X_train, y_train)</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(model.score(X_test, y_test))         <span class="co"># доля правильных ответов</span></span></code></pre></div>
+<p>Доля правильных ответов сети на тестовой выборке равна 0,973, у
+логистической регрессии на тех же данных — 0,922. Сеть ошиблась на 269
+изображениях из 10 000, а логистическая регрессия — на 782, почти втрое
+больше. Параметр <code>random_state</code> задаёт инициализацию весов, и
+при десяти разных его значениях результат сети менялся от 0,973 до
+0,978, в среднем 0,975. Разброс из-за инициализации примерно в десять
+раз меньше разницы между моделями, так что сеть выигрывает не
+случайно.</p>
+<p>Таким образом, признаки, которые построил скрытый слой, оказались
+гораздо полезнее исходных пикселей: с ними ошибок стало втрое меньше.
+При этом полносвязная сеть не учитывает, какие пиксели соседние: если
+одинаково переставить пиксели во всех изображениях, она обучится так же.
+Сети, архитектура которых учитывает пространственную структуру
+изображений, ошибаются на MNIST ещё реже.</p>
+<section id="universalnaya-approksimatsiya" class="starred"
+data-number="1.7">
+<h2 data-number="1.7"><span class="header-section-number">1.7</span>
+Универсальная аппроксимация</h2>
+<p>Пример с XOR показал, что скрытый слой расширяет возможности сети.
+Более того, одного такого слоя достаточно, чтобы сколь угодно точно
+приблизить любую непрерывную функцию.</p>
+<p><strong>Теорема</strong> (об универсальной аппроксимации). Пусть
+функция активации непрерывна и не является многочленом, а каждый признак
+<span class="math inline">x_j</span> принимает значения из отрезка <span
+class="math inline">[a_j, b_j]</span>. Тогда для любой непрерывной
+функции <span class="math inline">\varphi(\mathbf{x})</span> и любого
+<span class="math inline">\varepsilon &gt; 0</span> найдётся сеть с
+одним скрытым слоем и линейным выходом, прогноз которой <span
+class="math inline">g(\mathbf{x})</span> отличается от <span
+class="math inline">\varphi(\mathbf{x})</span> меньше чем на <span
+class="math inline">\varepsilon</span> при всех таких <span
+class="math inline">\mathbf{x}</span>.</p>
+<p>Для сигмоиды теорему доказал Дж. Цыбенко [4], для любой непрерывной
+функции активации, кроме многочленов, — М. Лешно и соавторы [5].
+Многочлены исключены не случайно: если <span
+class="math inline">\operatorname{act}</span> — многочлен степени <span
+class="math inline">d</span>, то выход сети при любых весах — многочлен
+степени не выше <span class="math inline">d</span>, а многочленами
+степени не выше <span class="math inline">d</span> нельзя сколь угодно
+точно приблизить, например, <span class="math inline">x^{d+1}</span> на
+отрезке <span class="math inline">[0, 1]</span>.</p>
+<p><strong>Смысл теоремы.</strong> Нейрон с сигмоидой вместе со своим
+весом в выходном нейроне даёт слагаемое <span
+class="math inline">v\,\sigma(wx + b)</span> — гладкую ступеньку
+(рис. <a href="#fig:universal">1.6</a>, а). Вес <span
+class="math inline">w</span> задаёт крутизну ступеньки и её направление:
+при <span class="math inline">w &gt; 0</span> она поднимается слева
+направо, при <span class="math inline">w &lt; 0</span> опускается.
+Смещение <span class="math inline">b</span> задаёт положение ступеньки,
+её середина — в точке <span class="math inline">x = -b/w</span>, где
+<span class="math inline">wx + b = 0</span>. Вес <span
+class="math inline">v</span> выходного нейрона задаёт высоту ступеньки.
+Сеть с одним скрытым слоем складывает такие ступеньки, и из них можно
+собрать приближение к непрерывной функции. Разобьём отрезок точками
+<span class="math inline">t_0 &lt; t_1 &lt; \cdots &lt; t_m</span> и
+поставим между соседними точками крутую ступеньку высотой <span
+class="math inline">\varphi(t_k) - \varphi(t_{k-1})</span>. Вместе со
+смещением выходного нейрона <span class="math inline">c =
+\varphi(t_0)</span> сумма ступенек принимает в точках <span
+class="math inline">t_k</span> значения, близкие к <span
+class="math inline">\varphi(t_k)</span> (рис. <a
+href="#fig:universal">1.6</a>, б). Чем больше нейронов, тем мельче
+ступеньки и тем точнее приближение. Для функции на рисунке наибольшее
+отклонение при 5 нейронах равно 0,36, а при 20 нейронах — 0,09.</p>
+<p>При нескольких признаках слагаемое <span
+class="math inline">v\,\sigma\bigl(\langle \mathbf{w}, \mathbf{x}
+\rangle + b\bigr)</span> — тоже ступенька. Она меняется только в
+направлении вектора <span class="math inline">\mathbf{w}</span>, а вдоль
+гиперплоскости <span class="math inline">\langle \mathbf{w}, \mathbf{x}
+\rangle + b = 0</span> постоянна. Вектор <span
+class="math inline">\mathbf{w}</span> задаёт ориентацию ступеньки, а
+поверхность <span class="math inline">\varphi(\mathbf{x})</span>
+собирают из многих ступенек с разными ориентациями.</p>
+<p>Похожим образом в математике представляют сложные функции в виде
+суммы более простых: ряд Тейлора — сумма степеней <span
+class="math inline">x</span>, ряд Фурье — сумма синусов и косинусов.
+Сеть с одним скрытым слоем представляет функцию суммой ступенек. Отличие
+в том, что положение, крутизну и ориентацию каждой ступеньки не
+фиксируют заранее, а подбирают при обучении.</p>
+<figure id="fig:universal">
+<img src="fig/universal.svg" style="width: 98%"
+alt="Рис. 1.6. Сеть с одним скрытым слоем как сумма ступенек: а — один нейрон с сигмоидой и весом v выходного нейрона; б — функция \varphi(x) = 0{,}6 \sin 2\pi x + x и её приближения суммой 5 и 20 ступенек" />
+<figcaption aria-hidden="true">Рис. 1.6. Сеть с одним скрытым слоем как
+сумма ступенек: а — один нейрон с сигмоидой и весом <span
+class="math inline">v</span> выходного нейрона; б — функция <span
+class="math inline">\varphi(x) = 0{,}6 \sin 2\pi x + x</span> и её
+приближения суммой 5 и 20 ступенек</figcaption>
+</figure>
+<p><strong>Построение для одного признака.</strong> Для ReLU и <span
+class="math inline">n = 1</span> приближение можно выписать точно. Сеть
+с одним скрытым слоем из <span class="math inline">m</span> нейронов с
+функцией активации ReLU и линейным выходом вычисляет</p>
+<div class="equation">
+<p><span class="math display">g(x) = c + \sum_{k=1}^{m} v_k \,
+\mathrm{ReLU}(x - t_{k-1})</span></p>
+</div>
+<div class="continuation">
+<p>(здесь у нейрона <span class="math inline">k</span> вес 1 и смещение
+<span class="math inline">-t_{k-1}</span>, <span
+class="math inline">v_k</span> — веса выходного нейрона, <span
+class="math inline">c</span> — его смещение). Слагаемое <span
+class="math inline">v_k \mathrm{ReLU}(x - t_{k-1})</span> равно нулю
+левее <span class="math inline">t_{k-1}</span> и растёт с наклоном <span
+class="math inline">v_k</span> правее, поэтому <span
+class="math inline">g</span> — ломаная с изломами в точках <span
+class="math inline">t_0, \ldots, t_{m-1}</span>, и в точке <span
+class="math inline">t_{k-1}</span> её наклон меняется на <span
+class="math inline">v_k</span>. Выберем точки <span
+class="math inline">t_0 &lt; t_1 &lt; \cdots &lt; t_m</span> на отрезке
+и проведём ломаную через точки <span class="math inline">\bigl(t_k,
+\varphi(t_k)\bigr)</span>. Её наклон на отрезке <span
+class="math inline">[t_{k-1}, t_k]</span> равен <span
+class="math inline">s_k = \bigl(\varphi(t_k) -
+\varphi(t_{k-1})\bigr)/(t_k - t_{k-1})</span>. Положим <span
+class="math inline">c = \varphi(t_0)</span>, <span
+class="math inline">v_1 = s_1</span> и <span class="math inline">v_k =
+s_k - s_{k-1}</span> для <span class="math inline">k = 2, \ldots,
+m</span>. Тогда при <span class="math inline">x \ge t_0</span> наклон
+<span class="math inline">g</span> на отрезке <span
+class="math inline">[t_{k-1}, t_k]</span> равен <span
+class="math inline">v_1 + \cdots + v_k = s_k</span>, и <span
+class="math inline">g</span> на <span class="math inline">[t_0,
+t_m]</span> совпадает с ломаной. Непрерывная функция на отрезке
+равномерно непрерывна, поэтому при достаточно частых точках ломаная
+отличается от <span class="math inline">\varphi</span> меньше чем на
+<span class="math inline">\varepsilon</span>.</p>
+</div>
+<p><strong>Чего теорема не обещает.</strong> Теорема утверждает только,
+что существует сеть с одним скрытым слоем, которая приближает <span
+class="math inline">\varphi</span> с заданной точностью <span
+class="math inline">\varepsilon</span>. Она не говорит, сколько нейронов
+понадобится, и для функций многих признаков их число может быть
+огромным. Она не говорит, как найти веса и смещения: градиентный спуск
+может остановиться в локальном минимуме <span
+class="math inline">Q</span> (разд. 1.5). Наконец, она ничего не говорит
+о прогнозах на объектах, которых не было в обучающей выборке. Сеть,
+которая точно повторяет обучающие ответы, может переобучиться.</p>
+<p><strong>Глубина и ширина.</strong> Глубина помогает сэкономить
+нейроны. Покажем это на функции, которую глубокая сеть вычисляет
+несколькими нейронами, а сети с одним скрытым слоем их нужно очень
+много. Ограничимся сетями с ReLU и одним признаком, <span
+class="math inline">n = 1</span>: выход такой сети — ломаная, и её
+сложность удобно измерять числом линейных кусков. Сеть с одним скрытым
+слоем из <span class="math inline">m</span> нейронов даёт ломаную, у
+которой не больше <span class="math inline">m</span> изломов, то есть не
+больше <span class="math inline">m + 1</span> линейных кусков, как в
+построении выше.</p>
+<p>Чтобы глубокая сеть получила много кусков из немногих нейронов,
+возьмём функцию <span class="math inline">T</span>, которая на отрезке
+<span class="math inline">[0;\, 1]</span> сначала растёт от 0 до 1, а
+затем убывает до 0. Её значения не выходят за этот отрезок, поэтому её
+выход можно снова подать на вход <span class="math inline">T</span>. Так
+как каждая половина отрезка отображается на весь отрезок, на ней функция
+<span class="math inline">T\bigl(T(x)\bigr)</span>, полученная
+подстановкой <span class="math inline">T</span> в саму себя, повторит
+график <span class="math inline">T</span> целиком, в сжатом виде, и
+число кусков удвоится. Выход одного нейрона с ReLU монотонный, а такой
+функции нужны два излома: в нуле, где она начинает расти, и в середине
+отрезка, где она поворачивает вниз. Излом в нуле даёт нейрон <span
+class="math inline">\mathrm{ReLU}(x)</span>, излом в точке 0,5 — нейрон
+со смещением <span class="math inline">-0{,}5</span>, который до этой
+точки выдаёт ноль. Вес 2 у первого нейрона поднимает вершину до <span
+class="math inline">T(0{,}5) = 1</span>, а вес <span
+class="math inline">-4</span> у второго меняет наклон с 2 на <span
+class="math inline">-2</span>, и <span class="math inline">T(1) =
+0</span>. Получаем функцию «зубец»</p>
+<div class="equation">
+<p><span class="math display">T(x) = 2\,\mathrm{ReLU}(x) -
+4\,\mathrm{ReLU}(x - 0{,}5).</span></p>
+</div>
+<div class="continuation">
+<p>Значит, <span class="math inline">T\bigl(T(x)\bigr)</span> состоит из
+4 линейных кусков, а <span class="math inline">L</span>-кратная
+подстановка — из <span class="math inline">2^L</span> кусков (рис. <a
+href="#fig:depth-tooth">1.7</a>). Это сеть из <span
+class="math inline">L</span> скрытых слоёв по 2 нейрона, всего <span
+class="math inline">2L</span> нейронов. Сети с одним скрытым слоем для
+той же функции нужно не меньше <span class="math inline">2^L - 1</span>
+нейронов: с ростом числа нейронов число кусков у неё растёт лишь
+линейно, а у глубокой сети — экспоненциально (рис. <a
+href="#fig:depth-pieces">1.8</a>). М. Телгарский показал, что и
+приближённо, с малой ошибкой, такие функции нельзя представить
+неглубокой сетью без экспоненциального числа нейронов [6]. Это одна из
+причин, по которым на практике сети делают глубокими, а не широкими.</p>
+</div>
+<figure id="fig:depth-tooth">
+<img src="fig/depth_tooth.svg" style="width: 98%"
+alt="Рис. 1.7. Функция «зубец» T(x) = 2\,\mathrm{ReLU}(x) - 4\,\mathrm{ReLU}(x - 0{,}5), подставленная в себя L раз: сеть из L скрытых слоёв по 2 нейрона" />
+<figcaption aria-hidden="true">Рис. 1.7. Функция «зубец» <span
+class="math inline">T(x) = 2\,\mathrm{ReLU}(x) - 4\,\mathrm{ReLU}(x -
+0{,}5)</span>, подставленная в себя <span class="math inline">L</span>
+раз: сеть из <span class="math inline">L</span> скрытых слоёв по 2
+нейрона</figcaption>
+</figure>
+<figure id="fig:depth-pieces">
+<img src="fig/depth_pieces.svg" style="width: 79%"
+alt="Рис. 1.8. Число линейных кусков у сети из m нейронов с ReLU при n = 1: глубокая сеть из L = m/2 слоёв по 2 нейрона, вычисляющая «зубец», подставленный в себя L раз, и наибольшее возможное число кусков у сети с одним скрытым слоем" />
+<figcaption aria-hidden="true">Рис. 1.8. Число линейных кусков у сети из
+<span class="math inline">m</span> нейронов с ReLU при <span
+class="math inline">n = 1</span>: глубокая сеть из <span
+class="math inline">L = m/2</span> слоёв по 2 нейрона, вычисляющая
+«зубец», подставленный в себя <span class="math inline">L</span> раз, и
+наибольшее возможное число кусков у сети с одним скрытым
+слоем</figcaption>
+</figure>
+</section>
+<h2 class="unnumbered" id="voprosy-dlya-samokontrolya">Вопросы для
+самоконтроля</h2>
+<ol type="1">
+<li>Что общего у нейрона и логистической регрессии и чем они
+различаются?</li>
+<li>Почему один нейрон с пороговой или сигмоидной активацией не решает
+задачу XOR?</li>
+<li>Для чего нужен скрытый слой в сети из примера с XOR?</li>
+<li>Что изменится, если в многослойной сети все функции активации
+сделать тождественными?</li>
+<li>Почему сигмоиду и гиперболический тангенс почти не используют в
+скрытых слоях глубоких сетей?</li>
+<li>Сколько нейронов и какую функцию активации берут в выходном слое и
+какую функцию потерь минимизируют в задаче регрессии и в задачах
+классификации на два и на <span class="math inline">K</span>
+классов?</li>
+<li>Почему результат обучения нейронной сети зависит от начальных
+значений весов, а логистической регрессии — нет?</li>
+</ol>
+<h2 class="unnumbered" id="zadachi">Задачи</h2>
+<ol type="1">
+<li><p>У сети 2–2–1 в скрытом слое функция активации ReLU, в выходном —
+сигмоида, а параметры такие:</p>
+<div class="equation">
+<p><span class="math display">\mathbf{W}^{(1)} = \begin{pmatrix} 0{,}2
+&amp; 0{,}4 \\ -0{,}3 &amp; 0{,}6 \end{pmatrix}, \quad \mathbf{b}^{(1)}
+= \begin{pmatrix} 0{,}1 \\ -0{,}2 \end{pmatrix}, \quad \mathbf{W}^{(2)}
+= \begin{pmatrix} 0{,}5 &amp; -0{,}7 \end{pmatrix}, \quad
+\mathbf{b}^{(2)} = \begin{pmatrix} 0{,}3 \end{pmatrix}.</span></p>
+</div>
+<div class="continuation">
+<p>Вычислите её выход для объекта <span class="math inline">\mathbf{x} =
+(0{,}5;\, 0{,}3)</span>. <em>Ответ:</em> <span
+class="math inline">\mathbf{z}^{(1)} = (0{,}32;\, -0{,}17)</span>, <span
+class="math inline">\mathbf{a}^{(1)} = (0{,}32;\, 0)</span>, <span
+class="math inline">z^{(2)} = 0{,}16 - 0 + 0{,}3 = 0{,}46</span>, <span
+class="math inline">a^{(2)} = \sigma(0{,}46) \approx 0{,}613</span>.
+Второй скрытый нейрон на этом объекте выдал нуль и в прогнозе не
+участвует.</p>
+</div></li>
+<li><p>Сколько параметров у сети 784–128–64–10?</p>
+<details class="answer"><summary>Ответ</summary>
+<p><span class="math inline">784 \cdot 128 + 128 + 128 \cdot 64 + 64 +
+64 \cdot 10 + 10 = 109\,386</span>.</p>
+</details></li>
+<li><p>Функция «И» двух двоичных признаков равна 1, только если оба
+признака равны 1. Подберите веса и смещение одного нейрона с пороговой
+активацией, который её вычисляет.</p>
+<details class="answer"><summary>Ответ</summary>
+<p>например, <span class="math inline">w_1 = w_2 = 1</span>, <span
+class="math inline">b = -1{,}5</span>; тогда <span class="math inline">z
+= -1{,}5;\, -0{,}5;\, -0{,}5;\, 0{,}5</span> для объектов <span
+class="math inline">(0;\, 0)</span>, <span class="math inline">(0;\,
+1)</span>, <span class="math inline">(1;\, 0)</span>, <span
+class="math inline">(1;\, 1)</span>.</p>
+</details></li>
+<li><p>В сети для XOR из разд. 1.2 замените выходной нейрон на <span
+class="math inline">z = -a_1 + 2a_2 + 0{,}5</span>. Какую функцию теперь
+вычисляет сеть?</p>
+<details class="answer"><summary>Ответ</summary>
+<p>знаки всех <span class="math inline">z</span> в табл. <a
+href="ch01.html#tbl:xor">1.1</a> меняются, и сеть относит к классу 1
+объекты <span class="math inline">(0;\, 0)</span> и <span
+class="math inline">(1;\, 1)</span>, то есть вычисляет отрицание XOR —
+равенство признаков.</p>
+</details></li>
+<li><p>Покажите, что <span class="math inline">\tanh z = 2\sigma(2z) -
+1</span>, и выведите отсюда производную <span
+class="math inline">\tanh</span> через <span
+class="math inline">\sigma</span>.</p>
+<details class="answer"><summary>Ответ</summary>
+<p><span class="math inline">2\sigma(2z) - 1 = \dfrac{2}{1 + e^{-2z}} -
+1 = \dfrac{2 - 1 - e^{-2z}}{1 + e^{-2z}} = \dfrac{1 - e^{-2z}}{1 +
+e^{-2z}}</span>; после умножения числителя и знаменателя на <span
+class="math inline">e^{z}</span> получается <span
+class="math inline">\dfrac{e^{z} - e^{-z}}{e^{z} + e^{-z}} = \tanh
+z</span>. По правилу дифференцирования сложной функции <span
+class="math inline">\tanh&#39; z = 2\,\sigma&#39;(2z) \cdot (2z)&#39; =
+4\sigma&#39;(2z) = 4\sigma(2z)\bigl(1 - \sigma(2z)\bigr)</span>.
+Проверка: <span class="math inline">1 - \tanh^2 z = (1 - \tanh z)(1 +
+\tanh z) = \bigl(2 - 2\sigma(2z)\bigr) \cdot 2\sigma(2z)</span> — то же
+самое.</p>
+</details></li>
+<li><p>* Постройте сеть с одним скрытым слоем из нейронов с ReLU,
+которая на отрезке <span class="math inline">[0, 2]</span> вычисляет
+функцию <span class="math inline">|x - 1|</span>.</p>
+<details class="answer"><summary>Ответ</summary>
+<p><span class="math inline">g(x) = 1 - \mathrm{ReLU}(x) +
+2\,\mathrm{ReLU}(x - 1)</span>; на <span class="math inline">[0,
+1]</span> это <span class="math inline">1 - x</span>, а на <span
+class="math inline">[1, 2]</span> получается <span class="math inline">1
+- x + 2(x - 1) = x - 1</span>.</p>
+</details></li>
+</ol>
+<p class="chapter-code">Код к главе — ноутбук <a href="https://github.com/markpolyak/ml-textbook-code/blob/main/book3/ch01_mlp.ipynb">ch01_mlp.ipynb</a> · <a href="https://colab.research.google.com/github/markpolyak/ml-textbook-code/blob/main/book3/ch01_mlp.ipynb">открыть в Colab</a></p>
+</article>
+<p class="report"><a class="report-link" href="https://github.com/markpolyak/ml-textbook-site/issues/new" data-issues="https://github.com/markpolyak/ml-textbook-site/issues" data-book="Глубокое
+обучение: архитектуры нейронных
+сетей" target="_blank" rel="noopener">Сообщить об ошибке или опечатке</a> <span class="report-hint">— на GitHub; выделенный фрагмент текста попадёт в сообщение</span></p>
+<nav class="pager" aria-label="Соседние главы">
+  <a class="prev" href="index.html" rel="prev"><span class="dir">Назад</span><span class="t">Глубокое обучение: архитектуры нейронных сетей</span></a>
+  <a class="next" href="references.html" rel="next"><span class="dir">Далее</span><span class="t">Список литературы</span></a>
+</nav>
+</main>
+</div>
+<footer class="footer">
+  <p>© Поляк Марк Дмитриевич, 2026. Версия от 12.12.2026 · b05e7bd</p>
+  <p>Текст распространяется по лицензии <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.ru" rel="license">CC
+BY-NC-ND
+4.0</a>: его можно читать и распространять с указанием автора, но не продавать и не изменять. Код к главам — лицензия MIT.</p>
+  <p><a href="../index.html">Учебные пособия по машинному
+обучению</a> · <a href="cite.html">Как цитировать</a> · <a href="errata.html">Опечатки</a></p>
+</footer>
+<script src="pagefind/pagefind-ui.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>
